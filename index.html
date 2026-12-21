@@ -5,10 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
 <meta name="theme-color" content="#04120e" />
 <title>Merry Christmas · 给小莹</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+  /* ---------- 本地子集字体（SIL OFL，来源见 README） ----------
+     只打包页面实际用字，5 个文件共约 288 kB；不写 unicode-range，
+     未收录的汉字由 font-family 栈自动回退到系统宋体 */
+  @font-face {
+    font-family: 'Noto Serif SC';
+    font-style: normal; font-weight: 100 900; font-display: swap;
+    src: url('./fonts/noto-serif-sc-subset.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Ma Shan Zheng';
+    font-style: normal; font-weight: 400; font-display: swap;
+    src: url('./fonts/ma-shan-zheng-subset.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal; font-weight: 400; font-display: swap;
+    src: url('./fonts/cormorant-garamond-latin-400-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal; font-weight: 600; font-display: swap;
+    src: url('./fonts/cormorant-garamond-latin-600-normal.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: italic; font-weight: 400; font-display: swap;
+    src: url('./fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');
+  }
   :root {
     --pine-950: #04120e;
     --pine-900: #071a15;
@@ -1451,8 +1476,8 @@
   <script type="importmap">
   {
     "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/"
+      "three": "https://registry.npmmirror.com/three/0.161.0/files/build/three.module.js",
+      "three/addons/": "https://registry.npmmirror.com/three/0.161.0/files/examples/jsm/"
     }
   }
   </script>
@@ -1504,7 +1529,7 @@
   const TARGET_VOL = 0.55;
   const bgm = new Audio('./mp3/圣诞歌 .ogg');
   bgm.loop = true;
-  bgm.preload = 'auto';
+  bgm.preload = 'none';
   bgm.volume = 0;
 
   let mutedPref = false;
@@ -2634,19 +2659,10 @@
     const S_ORN_A = 5, S_ORN_B = 6, S_HALO_A = 7, S_HALO_B = 8, S_SPIRE = 9;
 
     const N_FILL = Math.round(N * 0.50);
-    const BALL_N = isSmallScreen ? 64 : 88;
-    const ORN_PTS = BALL_N;                  // 每颗彩球配 1 个柔光点
-    const N_ADD = N - N_FILL - ORN_PTS;
-    const N_SPIRE = Math.round(N_ADD * 0.03);
-    const restAdd = N_ADD - N_SPIRE;
-    const N_DARK = Math.round(restAdd * 0.16);
-    const N_BRIGHT = Math.round(restAdd * 0.44);
-    const N_SNOW = Math.round(restAdd * 0.28);
-    const N_GLINT = restAdd - N_DARK - N_BRIGHT - N_SNOW;
-
+    const BALL_N = isSmallScreen ? 28 : 36;   // 挂饰减量：雪花片 / 铃铛 / 松果
     const tmpOut = [0, 0, 0];
 
-    // 3D 彩球挂点：外层枝段下沿，三档大小，吊线长短不一
+    // 3D 挂饰挂点：外层枝段下沿，三档大小，吊线长短不一
     const ballData = [];
     {
       let b;
@@ -2656,7 +2672,7 @@
         const s = 0.55 + Math.random() * 0.43;
         branchPoint(b, s, tmpOut);
         const roll = Math.random();
-        const r = roll < 0.32 ? 0.18 + Math.random() * 0.08 : (roll < 0.68 ? 0.27 + Math.random() * 0.09 : 0.40 + Math.random() * 0.12);
+        const r = roll < 0.34 ? 0.20 + Math.random() * 0.07 : (roll < 0.70 ? 0.28 + Math.random() * 0.08 : 0.36 + Math.random() * 0.10);
         const stringLen = 0.14 + r * 0.50 + Math.random() * 0.10;
         const ax = tmpOut[0] + (Math.random() - 0.5) * 0.14;
         const az = tmpOut[2] + (Math.random() - 0.5) * 0.14;
@@ -2664,11 +2680,22 @@
         const hf = clamp01((ay - TREE_BOTTOM) / TREE_H);
         ballData.push({
           x: ax, y: ay - stringLen - r, z: az, ay, r,
+          type: n % 3,                        // 0 雪花片 / 1 小铃铛 / 2 松果
+          rot: (Math.random() - 0.5) * 0.6,
           colorIdx: Math.floor(Math.random() * 5),
           delay: 0.34 + ((1 - hf) * 0.30 + 0.30 + Math.random() * 0.08) * 3.3
         });
       }
     }
+    // 只给铃铛配少量柔光点，避免整树糊光
+    const ORN_PTS = ballData.reduce((s, b) => s + (b.type === 1 ? 1 : 0), 0);
+    const N_ADD = N - N_FILL - ORN_PTS;
+    const N_SPIRE = Math.round(N_ADD * 0.03);
+    const restAdd = N_ADD - N_SPIRE;
+    const N_DARK = Math.round(restAdd * 0.16);
+    const N_BRIGHT = Math.round(restAdd * 0.44);
+    const N_SNOW = Math.round(restAdd * 0.28);
+    const N_GLINT = restAdd - N_DARK - N_BRIGHT - N_SNOW;
 
     // 爱心形态配色：只记录色槽与明暗，具体颜色随主题在 applyHeartColors 中生成
     function makeCloud(count) {
@@ -2849,12 +2876,12 @@
       tmpOut[2] = Math.sin(a) * rr;
       writePoint(addCloud, ci++, tmpOut, S_SPIRE, Math.random(), 1.8 + Math.random() * 1.2, 0.8 + Math.random() * 0.2);
     }
-    // 每颗彩球位置配一个柔光点（球体本身由 InstancedMesh 渲染）
+    // 只给小铃铛配一个柔光点，尺寸与透明度都压低，保留质感不再糊成一片
     for (let n = 0; n < BALL_N; n++) {
       const b = ballData[n];
+      if (b.type !== 1) continue;
       tmpOut[0] = b.x; tmpOut[1] = b.y; tmpOut[2] = b.z;
-      const isA = Math.random() < 0.6;
-      writePoint(addCloud, ci++, tmpOut, isA ? S_ORN_A : S_ORN_B, Math.random(), 3.6 + b.r * 9, 0.24);
+      writePoint(addCloud, ci++, tmpOut, S_ORN_A, Math.random(), 2.2 + b.r * 4, 0.10);
     }
 
     /* ---------- 共享 uniforms（两个粒子云共用同一份转场进度） ---------- */
@@ -3135,6 +3162,8 @@
     }
 
     // 礼盒固定为圣诞红金，不随树场景主题变色
+    const CONE_COLOR = new THREE.Color('#8a5a32');   // 松果固定暖棕
+    const FLAKE_COLOR = new THREE.Color('#eaf4ff');  // 雪花片固定冰白
 
     function applyTheme(key) {
       if (!THEMES[key]) return;
@@ -3150,9 +3179,15 @@
         gCol[j * 3] = tmpColor.r; gCol[j * 3 + 1] = tmpColor.g; gCol[j * 3 + 2] = tmpColor.b;
       }
       garlandGeo.attributes.aColor.needsUpdate = true;
-      // 3D 彩球
-      for (let i = 0; i < BALL_N; i++) ballsMesh.setColorAt(i, tc.balls[ballData[i].colorIdx]);
-      ballsMesh.instanceColor.needsUpdate = true;
+      // 3D 挂饰：雪花片固定冰白、松果固定暖棕，铃铛随主题配色
+      for (let i = 0; i < BALL_N; i++) {
+        flakeMesh.setColorAt(i, FLAKE_COLOR);
+        bellMesh.setColorAt(i, tc.balls[ballData[i].colorIdx]);
+        coneMesh.setColorAt(i, CONE_COLOR);
+      }
+      flakeMesh.instanceColor.needsUpdate = true;
+      bellMesh.instanceColor.needsUpdate = true;
+      coneMesh.instanceColor.needsUpdate = true;
       fwColors = tc.fw;
       // 环境联动：夜空（CSS 变量）+ 雾 / 雪地 / 松林 / 灯光
       document.documentElement.dataset.theme = key;
@@ -3184,19 +3219,67 @@
     treePoints.renderOrder = 2;
     treeGroup.add(treePoints);
 
-    /* ---------- 3D 彩球：低模球体 + 金色球帽 + 吊线（InstancedMesh） ---------- */
+    /* ---------- 3D 挂饰：雪花片 / 小铃铛 / 松果 + 金色挂扣 + 吊线（InstancedMesh） ---------- */
     const ballDummy = new THREE.Object3D();
-    const ballsMesh = new THREE.InstancedMesh(
-      new THREE.SphereGeometry(1, 16, 12),
-      new THREE.MeshPhysicalMaterial({
-        color: 0xffffff, roughness: 0.2, metalness: 0.12,
-        clearcoat: 1.0, clearcoatRoughness: 0.12, envMapIntensity: 1.7, fog: false
-      }),
+
+    // 六角雪花薄片：扁平、低反光，正面朝向相机
+    function makeSnowflakeGeometry() {
+      const shape = new THREE.Shape();
+      const arms = 6, ro = 1, ri = 0.42;
+      for (let i = 0; i < arms * 2; i++) {
+        const a = (i / (arms * 2)) * Math.PI * 2;
+        const rad = i % 2 === 0 ? ro : ri;
+        const x = Math.cos(a) * rad, y = Math.sin(a) * rad;
+        if (i === 0) shape.moveTo(x, y); else shape.lineTo(x, y);
+      }
+      shape.closePath();
+      const g = new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: false, curveSegments: 1 });
+      g.center();
+      return g;
+    }
+    // 小铃铛：旋转体轮廓，开口朝下
+    function makeBellGeometry() {
+      const pts = [
+        [0.10, 0.95], [0.20, 0.90], [0.30, 0.72], [0.42, 0.45],
+        [0.50, 0.12], [0.53, -0.10], [0.50, -0.22], [0.42, -0.24], [0.39, -0.12]
+      ].map(p => new THREE.Vector2(p[0], p[1]));
+      const g = new THREE.LatheGeometry(pts, 14);
+      g.center();
+      return g;
+    }
+    // 松果：上窄下宽、带鳞片起伏的旋转体
+    function makePineconeGeometry() {
+      const pts = [];
+      const steps = 18;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const y = 0.92 - t * 1.84;
+        const rad = (0.16 + 0.44 * Math.pow(t, 0.8)) * (0.78 + 0.22 * Math.abs(Math.sin(t * Math.PI * 5)));
+        pts.push(new THREE.Vector2(rad, y));
+      }
+      const g = new THREE.LatheGeometry(pts, 12);
+      g.center();
+      return g;
+    }
+
+    const flakeMesh = new THREE.InstancedMesh(
+      makeSnowflakeGeometry(),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.58, metalness: 0.04, side: THREE.DoubleSide, fog: false }),
+      BALL_N
+    );
+    const bellMesh = new THREE.InstancedMesh(
+      makeBellGeometry(),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.40, metalness: 0.35, fog: false }),
+      BALL_N
+    );
+    const coneMesh = new THREE.InstancedMesh(
+      makePineconeGeometry(),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0, fog: false }),
       BALL_N
     );
     const capMesh = new THREE.InstancedMesh(
-      new THREE.CylinderGeometry(1, 1, 1, 10),
-      new THREE.MeshStandardMaterial({ color: 0xd9b46a, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.2, fog: false }),
+      new THREE.CylinderGeometry(1, 1, 1, 8),
+      new THREE.MeshStandardMaterial({ color: 0xd9b46a, metalness: 0.75, roughness: 0.38, envMapIntensity: 1.0, fog: false }),
       BALL_N
     );
     const strMesh = new THREE.InstancedMesh(
@@ -3204,7 +3287,7 @@
       new THREE.MeshBasicMaterial({ color: 0xc9a45e, fog: false }),
       BALL_N
     );
-    [ballsMesh, capMesh, strMesh].forEach(m => {
+    [flakeMesh, bellMesh, coneMesh, capMesh, strMesh].forEach(m => {
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       m.frustumCulled = false;
       m.visible = false;
@@ -3214,35 +3297,55 @@
     const ZERO_M = new THREE.Matrix4().makeScale(0, 0, 0);
 
     function writeBallMatrix(i, k) {
+      const b = ballData[i];
       if (k <= 0.001) {
-        ballsMesh.setMatrixAt(i, ZERO_M);
+        flakeMesh.setMatrixAt(i, ZERO_M);
+        bellMesh.setMatrixAt(i, ZERO_M);
+        coneMesh.setMatrixAt(i, ZERO_M);
         capMesh.setMatrixAt(i, ZERO_M);
         strMesh.setMatrixAt(i, ZERO_M);
         return;
       }
-      const b = ballData[i];
+      // 共用挂扣与吊线
+      const capH = b.r * 0.30 * k;
+      const capR = b.r * 0.17 * k;
+      const topY = b.y + b.r * 0.92 * k;
       ballDummy.rotation.set(0, 0, 0);
-      ballDummy.position.set(b.x, b.y, b.z);
-      ballDummy.scale.setScalar(b.r * k);
-      ballDummy.updateMatrix();
-      ballsMesh.setMatrixAt(i, ballDummy.matrix);
-
-      const capH = b.r * 0.34 * k;
-      const capR = b.r * 0.2 * k;
-      ballDummy.position.set(b.x, b.y + b.r * 0.98 * k + capH / 2, b.z);
+      ballDummy.position.set(b.x, topY + capH / 2, b.z);
       ballDummy.scale.set(capR, capH, capR);
       ballDummy.updateMatrix();
       capMesh.setMatrixAt(i, ballDummy.matrix);
 
-      const capTop = b.y + b.r * 0.98 * k + capH;
+      const capTop = topY + capH;
       const len = Math.max(0.02, b.ay - capTop);
       ballDummy.position.set(b.x, capTop + len / 2, b.z);
-      ballDummy.scale.set(0.013, len, 0.013);
+      ballDummy.scale.set(0.012, len, 0.012);
       ballDummy.updateMatrix();
       strMesh.setMatrixAt(i, ballDummy.matrix);
+
+      // 主体：按类型写入对应网格，其余实例缩到 0
+      ballDummy.position.set(b.x, b.y, b.z);
+      ballDummy.scale.setScalar(b.r * k);
+      if (b.type === 0) {
+        ballDummy.rotation.set(0, 0, b.rot);
+        ballDummy.updateMatrix();
+        flakeMesh.setMatrixAt(i, ballDummy.matrix);
+      } else flakeMesh.setMatrixAt(i, ZERO_M);
+      if (b.type === 1) {
+        ballDummy.rotation.set(0, 0, 0);
+        ballDummy.updateMatrix();
+        bellMesh.setMatrixAt(i, ballDummy.matrix);
+      } else bellMesh.setMatrixAt(i, ZERO_M);
+      if (b.type === 2) {
+        ballDummy.rotation.set(0, b.rot, 0);
+        ballDummy.updateMatrix();
+        coneMesh.setMatrixAt(i, ballDummy.matrix);
+      } else coneMesh.setMatrixAt(i, ZERO_M);
     }
     function flushBallMeshes() {
-      ballsMesh.instanceMatrix.needsUpdate = true;
+      flakeMesh.instanceMatrix.needsUpdate = true;
+      bellMesh.instanceMatrix.needsUpdate = true;
+      coneMesh.instanceMatrix.needsUpdate = true;
       capMesh.instanceMatrix.needsUpdate = true;
       strMesh.instanceMatrix.needsUpdate = true;
     }
@@ -3254,9 +3357,9 @@
       flushBallMeshes();
     }
     function ballMeshesVisible(on) {
-      ballsMesh.visible = capMesh.visible = strMesh.visible = on;
+      flakeMesh.visible = bellMesh.visible = coneMesh.visible = capMesh.visible = strMesh.visible = on;
     }
-    // 初始化：先把所有彩球实例缩到 0，避免转场显示时默认矩阵堆在礼盒原点
+    // 初始化：先把所有挂饰实例缩到 0，避免转场显示时默认矩阵堆在礼盒原点
     setBallsAll(0);
 
     /* ---------- 雪景环境：雪地 / 雪丘 / 雪松林 / 路灯 / 灯串小径 / 星环 / 远山 / 村灯 ---------- */
@@ -3511,7 +3614,7 @@
     addRidge(45, 3.4, 6.2, '#102630', '#20424d', 4.2);
     addRidge(34, 2.0, 4.0, '#14303a', '#274d58', 7.9);
 
-    /* ---------- 暖光小路灯：灯柱 + 灯球 + 光晕 + 地面暖光池（近景两盏带点光源） ---------- */
+    /* ---------- 暖光小路灯：仅保留远景两盏，灯柱 + 灯球 + 光晕 + 地面暖光池；树边两盏已删，避免暖光洗淡树身 ---------- */
     const lanternPostMat = trackFade(new THREE.MeshStandardMaterial({ color: 0x1c2a2e, roughness: 0.8, metalness: 0.3 }));
     const lanternOrbMat = trackFade(new THREE.MeshBasicMaterial({ color: 0xffdca6, toneMapped: false, fog: false }), 1);
     const lanternGlowMats = [];
@@ -3540,7 +3643,6 @@
     const lOrbGeo = new THREE.SphereGeometry(0.19, 14, 10);
     const lPoolGeo = new THREE.CircleGeometry(1, 28);
     const lanternSpots = [
-      [-3.9, 5.6, 3.0, 1], [4.1, 5.8, 3.2, 1],
       [-7.2, 0.8, 3.3, 0], [7.4, 0.6, 3.4, 0]
     ];
     for (const [lx, lz, lh, hasLight] of lanternSpots) {
@@ -3781,7 +3883,195 @@
         print.renderOrder = 1;
         snowScene.add(print);
       }
+
+      /* 树脚覆雪松枝丛（左）：低矮针叶枝 + 压扁雪帽，合并实例 */
+      {
+        const pineMat = trackFade(new THREE.MeshStandardMaterial({
+          color: 0x24483a, roughness: 0.96
+        }), 0.92);
+        const pineGeo = new THREE.ConeGeometry(1, 1, 6);
+        const spots = [[-5.6, 3.8, 1.25], [-6.4, 5.4, 1.1], [-4.8, 6.2, 1.0]];
+        const BRANCHES = 4, SEGS = 5;
+        const count = spots.length * BRANCHES * SEGS;
+        const greens = new THREE.InstancedMesh(pineGeo, pineMat, count);
+        const snows = new THREE.InstancedMesh(pineGeo, cornerSnow, count);
+        const d = new THREE.Object3D();
+        let ii = 0;
+        for (const [cx, cz, sc] of spots) {
+          for (let b = 0; b < BRANCHES; b++) {
+            const ang = (b / BRANCHES) * Math.PI * 2 + Math.random() * 0.5;
+            const len = (0.85 + Math.random() * 0.45) * sc;
+            for (let s = 0; s < SEGS; s++) {
+              const t = (s + 0.5) / SEGS;
+              const x = cx + Math.cos(ang) * t * len;
+              const z = cz + Math.sin(ang) * t * len;
+              const y = GROUND_Y + (0.06 + Math.sin(t * Math.PI) * 0.10) * sc;
+              const rad = (0.32 - t * 0.18) * sc;
+              const h = (0.50 - t * 0.22) * sc;
+              d.position.set(x, y + h * 0.34, z);
+              d.rotation.set(Math.sin(ang) * 0.55, ang, -Math.cos(ang) * 0.55);
+              d.scale.set(rad, h, rad);
+              d.updateMatrix();
+              greens.setMatrixAt(ii, d.matrix);
+              d.position.set(x, y + h * 0.80, z);
+              d.rotation.set(0, ang, 0);
+              d.scale.set(rad * 0.82, h * 0.34, rad * 0.82);
+              d.updateMatrix();
+              snows.setMatrixAt(ii, d.matrix);
+              ii++;
+            }
+          }
+        }
+        greens.instanceMatrix.needsUpdate = true;
+        snows.instanceMatrix.needsUpdate = true;
+        greens.frustumCulled = snows.frustumCulled = false;
+        snowScene.add(greens, snows);
+      }
+
+      /* 树脚冬青灌木（右）：低模团块 + 薄雪 + 少量红果，合并实例 */
+      {
+        const hollyMat = trackFade(new THREE.MeshStandardMaterial({
+          color: 0x1f3f31, roughness: 0.95
+        }), 0.92);
+        const berryMat = trackFade(new THREE.MeshStandardMaterial({
+          color: 0xb3312c, roughness: 0.55
+        }), 0.9);
+        const blobGeo = new THREE.IcosahedronGeometry(1, 0);
+        const berryGeo = new THREE.SphereGeometry(1, 8, 6);
+        const spots = [[5.6, 3.8, 1.25], [6.4, 5.4, 1.1], [4.8, 6.2, 1.0]];
+        const BLOBS = 6, SNOWCAPS = 3, BERRIES = 4;
+        const blobs = new THREE.InstancedMesh(blobGeo, hollyMat, spots.length * BLOBS);
+        const caps = new THREE.InstancedMesh(blobGeo, cornerSnow, spots.length * SNOWCAPS);
+        const berries = new THREE.InstancedMesh(berryGeo, berryMat, spots.length * BERRIES);
+        const d = new THREE.Object3D();
+        let bi = 0, ci = 0, ri = 0;
+        for (const [cx, cz, sc] of spots) {
+          for (let k = 0; k < BLOBS; k++) {
+            const a = (k / BLOBS) * Math.PI * 2 + Math.random() * 0.5;
+            const rr = (0.22 + Math.random() * 0.28) * sc;
+            const s = (0.34 + Math.random() * 0.18) * sc;
+            d.position.set(cx + Math.cos(a) * rr, GROUND_Y + s * 0.75, cz + Math.sin(a) * rr);
+            d.rotation.set(Math.random(), Math.random() * 6, Math.random() * 0.3);
+            d.scale.set(s, s * 0.82, s);
+            d.updateMatrix();
+            blobs.setMatrixAt(bi++, d.matrix);
+          }
+          for (let k = 0; k < SNOWCAPS; k++) {
+            const a = Math.random() * Math.PI * 2;
+            const rr = (0.12 + Math.random() * 0.24) * sc;
+            const s = (0.20 + Math.random() * 0.10) * sc;
+            d.position.set(cx + Math.cos(a) * rr, GROUND_Y + 0.42 * sc, cz + Math.sin(a) * rr);
+            d.rotation.set(0, Math.random() * 6, 0);
+            d.scale.set(s, s * 0.40, s);
+            d.updateMatrix();
+            caps.setMatrixAt(ci++, d.matrix);
+          }
+          for (let k = 0; k < BERRIES; k++) {
+            const a = Math.random() * Math.PI * 2;
+            const rr = (0.20 + Math.random() * 0.24) * sc;
+            const s = 0.055 * sc;
+            d.position.set(cx + Math.cos(a) * rr, GROUND_Y + (0.26 + Math.random() * 0.18) * sc, cz + Math.sin(a) * rr);
+            d.rotation.set(0, 0, 0);
+            d.scale.setScalar(s);
+            d.updateMatrix();
+            berries.setMatrixAt(ri++, d.matrix);
+          }
+        }
+        [blobs, caps, berries].forEach(m => {
+          m.instanceMatrix.needsUpdate = true;
+          m.frustumCulled = false;
+        });
+        snowScene.add(blobs, caps, berries);
+      }
+
+      /* 小雪人：大雪人右前方雪坡上，约 0.55 倍体量 */
+      {
+        const small = new THREE.Group();
+        small.position.set(-7.8, GROUND_Y + 0.80, 5.2);
+        small.rotation.y = -0.45;
+        const S = 0.55;
+        const bodyS = new THREE.Mesh(sBallGeo, cornerSnow);
+        bodyS.scale.setScalar(0.62 * S);
+        bodyS.position.y = 0.60 * S;
+        small.add(bodyS);
+        const headS = new THREE.Mesh(sBallGeo, cornerSnow);
+        headS.scale.setScalar(0.42 * S);
+        headS.position.y = 1.36 * S;
+        small.add(headS);
+        [-0.14, 0.14].forEach(ex => {
+          const eye = new THREE.Mesh(eyeGeo, cornerDark);
+          eye.position.set(ex * S, 1.43 * S, 0.38 * S);
+          eye.scale.setScalar(S);
+          small.add(eye);
+        });
+        const noseS = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.32, 6), cornerGold);
+        noseS.rotation.x = Math.PI / 2;
+        noseS.position.set(0, 1.33 * S, 0.48 * S);
+        noseS.scale.setScalar(S);
+        small.add(noseS);
+        [1.02, 0.78].forEach(by => {
+          const btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), cornerGold);
+          btn.position.set(0, by * S, 0.60 * S);
+          btn.scale.set(S, S, S * 0.5);
+          small.add(btn);
+        });
+        [-1, 1].forEach(side => {
+          const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.035, 0.78, 5), cornerDark);
+          arm.position.set(side * 0.62 * S, 0.92 * S, 0);
+          arm.rotation.z = side * 0.9;
+          arm.scale.setScalar(S);
+          small.add(arm);
+        });
+        const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.06, 14), cornerWood);
+        brim.position.y = 1.72 * S;
+        brim.scale.setScalar(S);
+        small.add(brim);
+        const top = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.32, 0.42, 14), cornerWood);
+        top.position.y = 1.94 * S;
+        top.scale.setScalar(S);
+        small.add(top);
+        const capSnow = new THREE.Mesh(new THREE.CylinderGeometry(0.47, 0.47, 0.04, 14), cornerSnow);
+        capSnow.position.y = 1.76 * S;
+        capSnow.scale.setScalar(S);
+        small.add(capSnow);
+        snowScene.add(small);
+      }
     }
+
+    /* ---------- 雪地前景：拐杖糖（红白条纹） ---------- */
+    function makeCandyCane(x, z, rotY, scale) {
+      const g = new THREE.Group();
+      const pts = [];
+      const R = 0.42;
+      for (let i = 0; i <= 9; i++) pts.push(new THREE.Vector3(0, i * 0.13, 0));
+      const baseY = 1.17;
+      for (let i = 1; i <= 12; i++) {
+        const a = (i / 12) * Math.PI * 1.12;
+        pts.push(new THREE.Vector3(R - Math.cos(a) * R, baseY + Math.sin(a) * R, 0));
+      }
+      const geo = new THREE.TubeGeometry(
+        new THREE.CatmullRomCurve3(pts), 64, 0.115, 8, false
+      );
+      const uv = geo.attributes.uv;
+      const cols = new Float32Array(uv.count * 3);
+      const red = new THREE.Color('#c8202c');
+      const white = new THREE.Color('#fff8f0');
+      for (let i = 0; i < uv.count; i++) {
+        const c = Math.floor(uv.getX(i) * 10) % 2 === 0 ? white : red;
+        cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b;
+      }
+      geo.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      const mat = trackFade(new THREE.MeshStandardMaterial({
+        vertexColors: true, roughness: 0.42, metalness: 0.02
+      }));
+      g.add(new THREE.Mesh(geo, mat));
+      g.position.set(x, GROUND_Y + 0.02, z);
+      g.rotation.y = rotY;
+      g.scale.setScalar(scale);
+      return g;
+    }
+    snowScene.add(makeCandyCane(-5.8, 5.6, 0.35, 1.0));
+    snowScene.add(makeCandyCane(6.2, 5.4, -0.5, 0.92));
 
     /* ---------- 树下积雪光带 ---------- */
     const moundMat = new THREE.MeshBasicMaterial({
@@ -4657,7 +4947,7 @@
     const ballRelV = new THREE.Vector3();
     const ballCamV = new THREE.Vector3();
     function pickBallAt(cx, cy, radius) {
-      if (heartOn || morphVal > 0.05 || !ballsMesh.visible) return -1;
+      if (heartOn || morphVal > 0.05 || !bellMesh.visible) return -1;
       ballCenterV.set(0, 2.0, 0);
       treeGroup.localToWorld(ballCenterV);
       ballCamV.copy(rigPos).sub(ballCenterV);
