@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <meta name="theme-color" content="#04120e" />
 <title>Merry Christmas · 给小莹</title>
 <style>
@@ -39,13 +39,18 @@
     --pine-900: #071a15;
     --pine-700: #14503c;
     --emerald: #3fae7f;
-    --gold-100: #fbf0d6;
-    --gold-300: #f4dca8;
-    --gold-400: #e8c37a;
-    --gold-500: #c99a4e;
+    --accent-100: #f4f8fa;
+    --accent-300: #d9e8ee;
+    --accent-400: #b9d2dc;
+    --accent-500: #8faab8;
+    --dot-ring: #b9d2dc;
     --frost: #eef4f2;
     --muted: rgba(226, 238, 234, 0.66);
   }
+  html[data-theme="pine"] { --dot-ring: #8fe3b0; }
+  html[data-theme="moon"] { --dot-ring: #d9e8ee; }
+  html[data-theme="ice"]  { --dot-ring: #9fdcff; }
+  html[data-theme="noel"] { --dot-ring: #f0a49a; }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
@@ -62,7 +67,7 @@
     background:
       radial-gradient(ellipse 68% 44% at 50% 16%, rgba(38, 122, 94, 0.36), transparent 64%),
       radial-gradient(ellipse 54% 40% at 80% 30%, rgba(42, 96, 132, 0.28), transparent 66%),
-      radial-gradient(ellipse 62% 34% at 50% 90%, rgba(232, 195, 122, 0.10), transparent 60%),
+      radial-gradient(ellipse 62% 34% at 50% 90%, rgba(184, 216, 230, 0.10), transparent 60%),
       radial-gradient(circle at 50% 44%, #0b211d 0%, #061311 55%, #030a09 100%);
   }
   .aurora {
@@ -90,18 +95,18 @@
   }
 
   /* ---------- 主题联动：夜空与极光 ---------- */
-  html[data-theme="gold"] .bg {
+  html[data-theme="moon"] .bg {
     background:
-      radial-gradient(ellipse 68% 44% at 50% 16%, rgba(132, 92, 30, 0.38), transparent 64%),
-      radial-gradient(ellipse 54% 40% at 80% 30%, rgba(124, 72, 40, 0.28), transparent 66%),
-      radial-gradient(ellipse 62% 34% at 50% 90%, rgba(232, 176, 100, 0.14), transparent 60%),
-      radial-gradient(circle at 50% 44%, #1b1408 0%, #0f0b05 55%, #070503 100%);
+      radial-gradient(ellipse 68% 44% at 50% 16%, rgba(86, 132, 168, 0.36), transparent 64%),
+      radial-gradient(ellipse 54% 40% at 80% 30%, rgba(64, 104, 146, 0.26), transparent 66%),
+      radial-gradient(ellipse 62% 34% at 50% 90%, rgba(184, 216, 230, 0.14), transparent 60%),
+      radial-gradient(circle at 50% 44%, #0e1c2a 0%, #08121c 55%, #040910 100%);
   }
-  html[data-theme="gold"] .aurora {
+  html[data-theme="moon"] .aurora {
     background:
-      radial-gradient(54% 40% at 26% 24%, rgba(236, 176, 80, 0.20), transparent 70%),
-      radial-gradient(46% 36% at 70% 20%, rgba(220, 130, 70, 0.16), transparent 70%),
-      radial-gradient(48% 34% at 48% 42%, rgba(255, 214, 130, 0.10), transparent 70%);
+      radial-gradient(54% 40% at 26% 24%, rgba(168, 214, 245, 0.20), transparent 70%),
+      radial-gradient(46% 36% at 70% 20%, rgba(120, 176, 224, 0.17), transparent 70%),
+      radial-gradient(48% 34% at 48% 42%, rgba(220, 240, 255, 0.10), transparent 70%);
   }
   html[data-theme="ice"] .bg {
     background:
@@ -150,6 +155,14 @@
   body.dragging #app { cursor: grabbing; }
 
   /* ---------- UI 层 ---------- */
+  .bottom-scrim {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    height: 136px; z-index: 9; pointer-events: none;
+    background: linear-gradient(to top, rgba(3, 11, 9, 0.80) 0%, rgba(3, 11, 9, 0.34) 54%, transparent 100%);
+    opacity: 0; transition: opacity .6s ease;
+  }
+  body[data-state="tree"] .bottom-scrim { opacity: 1; }
+  body[data-state="tree"].ui-hidden .bottom-scrim { opacity: 0; }
   .ui { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
 
   .top-bar {
@@ -163,20 +176,20 @@
   .circle-btn {
     width: 42px; height: 42px;
     border-radius: 50%;
-    border: 1px solid rgba(232, 195, 122, 0.45);
+    border: 1px solid rgba(184, 216, 230, 0.45);
     background: rgba(6, 22, 18, 0.52);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    color: var(--gold-300);
-    box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.12), 0 4px 14px rgba(0, 0, 0, 0.35);
+    color: var(--accent-300);
+    box-shadow: inset 0 1px 0 rgba(230, 243, 250, 0.12), 0 4px 14px rgba(0, 0, 0, 0.35);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; padding: 0; outline: none;
     transition: transform .28s ease, border-color .28s, background .28s, box-shadow .28s;
   }
-  .circle-btn:hover { border-color: rgba(244, 220, 168, 0.95); background: rgba(232, 195, 122, 0.14); transform: scale(1.05); }
+  .circle-btn:hover { border-color: rgba(215, 236, 245, 0.95); background: rgba(184, 216, 230, 0.14); transform: scale(1.05); }
   .circle-btn:active { transform: scale(0.94); }
 
   .eq { display: flex; align-items: flex-end; gap: 3px; height: 15px; }
-  .eq i { display: block; width: 2.5px; height: 6px; border-radius: 2px; background: var(--gold-300); }
+  .eq i { display: block; width: 2.5px; height: 6px; border-radius: 2px; background: var(--accent-300); }
   .music-btn .note { display: none; }
   .music-btn:not(.playing) .eq { display: none; }
   .music-btn:not(.playing) .note { display: block; }
@@ -185,10 +198,10 @@
   .music-btn.playing .eq i:nth-child(3) { animation: eq .8s .3s ease-in-out infinite alternate; }
   .music-btn.playing .eq i:nth-child(4) { animation: eq .6s .1s ease-in-out infinite alternate; }
   @keyframes eq { 0% { height: 4px; } 100% { height: 15px; } }
-  .music-btn.pending { animation: ringPulse 1.8s ease-in-out infinite; border-color: var(--gold-400); }
+  .music-btn.pending { animation: ringPulse 1.8s ease-in-out infinite; border-color: var(--accent-400); }
   @keyframes ringPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(232, 195, 122, 0.5), inset 0 1px 0 rgba(255, 240, 210, 0.12); }
-    50%      { box-shadow: 0 0 0 10px rgba(232, 195, 122, 0), inset 0 1px 0 rgba(255, 240, 210, 0.12); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(184, 216, 230, 0.5), inset 0 1px 0 rgba(230, 243, 250, 0.12); }
+    50%      { box-shadow: 0 0 0 10px rgba(184, 216, 230, 0), inset 0 1px 0 rgba(230, 243, 250, 0.12); }
   }
   .music-tip {
     position: absolute;
@@ -197,9 +210,9 @@
     padding: 6px 13px;
     border-radius: 999px;
     background: rgba(6, 22, 18, 0.66);
-    border: 1px solid rgba(232, 195, 122, 0.35);
+    border: 1px solid rgba(184, 216, 230, 0.35);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    color: var(--gold-300);
+    color: var(--accent-300);
     font-family: 'Noto Serif SC', serif;
     font-size: 11.5px; letter-spacing: 0.16em;
     opacity: 0; transform: translateY(-4px);
@@ -230,7 +243,7 @@
   body[data-state="tree"] .xmas-count { transition: opacity .6s ease, visibility 0s; }
   body[data-state="tree"].ui-hidden .tree-head,
   body[data-state="tree"].ui-hidden .tree-foot,
-  body[data-state="tree"].ui-hidden .top-bar,
+  body[data-state="tree"].ui-hidden .top-bar .circle-btn,
   body[data-state="tree"].ui-hidden .xmas-count,
   body[data-state="tree"].ui-hidden .music-tip,
   body[data-state="tree"].ui-hidden .view-toast {
@@ -246,11 +259,11 @@
     display: inline-flex; align-items: center; gap: 12px;
     font-family: 'Cormorant Garamond', serif;
     font-size: 12.5px; font-weight: 500; letter-spacing: 0.44em;
-    color: var(--gold-300);
-    text-shadow: 0 0 14px rgba(232, 195, 122, 0.4);
+    color: var(--accent-300);
+    text-shadow: 0 0 14px rgba(184, 216, 230, 0.4);
   }
-  .eyebrow .rule { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 195, 122, 0.75)); }
-  .eyebrow .rule.rev { background: linear-gradient(270deg, transparent, rgba(232, 195, 122, 0.75)); }
+  .eyebrow .rule { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, rgba(184, 216, 230, 0.75)); }
+  .eyebrow .rule.rev { background: linear-gradient(270deg, transparent, rgba(184, 216, 230, 0.75)); }
   .gift-title {
     margin: 16px 0 0;
     font-family: 'Noto Serif SC', serif; font-weight: 300;
@@ -260,9 +273,9 @@
     text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
   }
   .gift-title span {
-    background: linear-gradient(180deg, #fff7e3 0%, #f0d59a 55%, #d9ae63 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #e2eef4 55%, #b8cdd8 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 16px rgba(232, 195, 122, 0.28));
+    filter: drop-shadow(0 0 16px rgba(184, 216, 230, 0.28));
   }
   .gift-foot {
     top: auto; bottom: calc(34px + env(safe-area-inset-bottom));
@@ -282,13 +295,13 @@
     font-family: 'Noto Serif SC', serif; font-weight: 500;
     font-size: clamp(15px, 1.6vw, 17px);
     letter-spacing: 0.36em; text-indent: 0.36em;
-    color: #12261d;
-    background: linear-gradient(180deg, #f8e7bd 0%, #e6c17a 48%, #d2a355 100%);
+    color: #14262e;
+    background: linear-gradient(180deg, #f4f9fb 0%, #dbe8ee 48%, #bfd2dc 100%);
     box-shadow:
-      0 10px 34px rgba(232, 195, 122, 0.34),
-      0 0 0 4px rgba(232, 195, 122, 0.10),
+      0 10px 34px rgba(184, 216, 230, 0.34),
+      0 0 0 4px rgba(184, 216, 230, 0.10),
       inset 0 2px 0 rgba(255, 255, 255, 0.5),
-      inset 0 -2px 0 rgba(120, 80, 20, 0.28);
+      inset 0 -2px 0 rgba(70, 104, 120, 0.28);
     cursor: pointer;
     transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, filter .25s;
   }
@@ -299,7 +312,7 @@
     animation: sheen 4.4s ease-in-out infinite;
   }
   @keyframes sheen { 0%, 55% { left: -60%; } 88%, 100% { left: 135%; } }
-  .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 14px 40px rgba(232, 195, 122, 0.46), 0 0 0 5px rgba(232, 195, 122, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.5); }
+  .btn-gold:hover { transform: translateY(-2px); filter: brightness(1.05); box-shadow: 0 14px 40px rgba(184, 216, 230, 0.46), 0 0 0 5px rgba(184, 216, 230, 0.14), inset 0 2px 0 rgba(255, 255, 255, 0.5); }
   .btn-gold:active { transform: translateY(0) scale(0.96); }
 
   /* ---------- 转场跳过 ---------- */
@@ -310,16 +323,16 @@
     display: inline-flex; align-items: center; gap: 4px;
     padding: 8px 14px 8px 18px;
     border-radius: 999px;
-    border: 1px solid rgba(232, 195, 122, 0.38);
+    border: 1px solid rgba(184, 216, 230, 0.38);
     background: rgba(6, 22, 18, 0.5);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    color: var(--gold-300);
+    color: var(--accent-300);
     font-family: 'Noto Serif SC', serif;
     font-size: 12.5px; letter-spacing: 0.2em;
     cursor: pointer;
     transition: border-color .25s, background .25s;
   }
-  .chip-btn:hover { border-color: rgba(244, 220, 168, 0.9); background: rgba(232, 195, 122, 0.14); }
+  .chip-btn:hover { border-color: rgba(215, 236, 245, 0.9); background: rgba(184, 216, 230, 0.14); }
 
   /* ---------- 圣诞树页 ---------- */
   .tree-head { top: max(5%, 46px); padding: 0 16px; }
@@ -329,9 +342,9 @@
     font-style: italic; font-weight: 500;
     font-size: clamp(30px, 5.4vw, 52px);
     letter-spacing: 0.03em; line-height: 1.1; white-space: nowrap;
-    background: linear-gradient(180deg, #fffaf0 0%, #f8e7c0 58%, #ecd08f 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #e6f0f5 58%, #c2d6e0 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 22px rgba(244, 214, 150, 0.42));
+    filter: drop-shadow(0 0 22px rgba(184, 216, 230, 0.42));
   }
   .to {
     margin-top: 14px;
@@ -346,7 +359,7 @@
     font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-style: italic;
     font-size: clamp(12px, 1.3vw, 14px);
     letter-spacing: 0.22em;
-    color: rgba(232, 195, 122, 0.82);
+    color: rgba(184, 216, 230, 0.82);
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
   }
 
@@ -361,34 +374,39 @@
     font-size: clamp(13px, 1.6vw, 16px);
     letter-spacing: 0.3em; text-indent: 0.3em;
     color: var(--frost);
-    text-shadow: 0 0 18px rgba(232, 195, 122, 0.45), 0 2px 10px rgba(0, 0, 0, 0.75);
+    text-shadow: 0 0 18px rgba(184, 216, 230, 0.45), 0 2px 10px rgba(0, 0, 0, 0.75);
   }
   .btn-pill {
     display: inline-flex; align-items: center; gap: 9px;
     padding: 12px 30px;
     border-radius: 999px;
-    border: 1px solid rgba(232, 195, 122, 0.68);
+    border: 1px solid rgba(184, 216, 230, 0.68);
     background: rgba(7, 26, 21, 0.58);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    color: var(--gold-100);
+    color: var(--accent-100);
     font-family: 'Noto Serif SC', serif; font-weight: 400;
     font-size: clamp(13px, 1.4vw, 15px);
     letter-spacing: 0.2em; text-indent: 0.1em;
-    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.4), 0 0 24px rgba(232, 195, 122, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.4), 0 0 24px rgba(184, 216, 230, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     cursor: pointer;
     transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s, border-color .28s;
   }
-  .btn-pill svg { color: var(--gold-400); flex: none; }
-  .btn-pill:hover { transform: translateY(-2px); border-color: rgba(244, 220, 168, 0.95); box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(232, 195, 122, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
+  .btn-pill svg { color: var(--accent-400); flex: none; }
+  .btn-pill:hover { transform: translateY(-2px); border-color: rgba(215, 236, 245, 0.95); box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(184, 216, 230, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.16); }
   .btn-pill:active { transform: scale(0.97); }
 
-  .tree-bar { display: flex; align-items: center; gap: 16px; margin-top: 2px; }
+  .tree-bar {
+    display: flex; align-items: center; gap: 10px; margin-top: 2px;
+    padding: 5px 9px; border-radius: 999px; max-width: 100%;
+    background: rgba(6, 20, 16, 0.62);
+    border: 1px solid rgba(184, 216, 230, 0.28);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(230, 243, 250, 0.08);
+  }
   .theme-dots {
-    display: flex; align-items: center; gap: 11px;
-    padding: 8px 14px; border-radius: 999px;
-    background: rgba(6, 20, 16, 0.52);
-    border: 1px solid rgba(232, 195, 122, 0.22);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    display: flex; align-items: center; gap: 10px;
+    padding: 2px 0 2px 10px;
+    border-left: 1px solid rgba(184, 216, 230, 0.24);
   }
   .dot {
     width: 19px; height: 19px; border-radius: 50%;
@@ -397,12 +415,12 @@
     transition: transform .28s cubic-bezier(.2, .8, .2, 1), box-shadow .28s;
   }
   .dot-pine { background: radial-gradient(circle at 35% 30%, #8fe3b0, #1f8a5e 58%, #0b3b2a); }
-  .dot-gold { background: radial-gradient(circle at 35% 30%, #fff3dc, #e8c37a 55%, #a9762f); }
+  .dot-moon { background: radial-gradient(circle at 35% 30%, #f2f7fb, #b8c7d9 55%, #687d96); }
   .dot-ice  { background: radial-gradient(circle at 35% 30%, #e6f6ff, #59b7d8 55%, #14506a); }
-  .dot-noel { background: radial-gradient(circle at 35% 30%, #ffb0a0, #d93a30 55%, #7a1c18); }
+  .dot-noel { background: radial-gradient(circle at 35% 30%, #f0a49a, #c24038 55%, #7a1c18); }
   .dot.active {
     transform: scale(1.14);
-    box-shadow: 0 0 0 2px rgba(4, 12, 10, 0.9), 0 0 0 3.5px var(--gold-400), 0 0 14px rgba(232, 195, 122, 0.45);
+    box-shadow: 0 0 0 2px rgba(4, 12, 10, 0.9), 0 0 0 3.5px var(--dot-ring), 0 0 14px var(--dot-ring);
   }
   .text-btn {
     display: inline-flex; align-items: center; gap: 6px;
@@ -414,23 +432,21 @@
     text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8);
     transition: color .25s;
   }
-  .text-btn:hover { color: var(--gold-300); }
+  .text-btn:hover { color: var(--accent-300); }
 
   .zoom-group {
     display: flex; align-items: center; gap: 2px;
-    padding: 4px 6px; border-radius: 999px;
-    background: rgba(6, 20, 16, 0.52);
-    border: 1px solid rgba(232, 195, 122, 0.22);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    padding: 2px 0 2px 10px;
+    border-left: 1px solid rgba(184, 216, 230, 0.24);
   }
   .zoom-btn {
     width: 28px; height: 28px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
     background: none; border: none; padding: 0;
-    color: var(--gold-100); cursor: pointer;
+    color: var(--accent-100); cursor: pointer;
     transition: background .2s, color .2s;
   }
-  .zoom-btn:hover { background: rgba(232, 195, 122, 0.16); color: #fff; }
+  .zoom-btn:hover { background: rgba(184, 216, 230, 0.16); color: #fff; }
   .zoom-btn:active { transform: scale(0.92); }
   .zoom-level {
     min-width: 38px; text-align: center;
@@ -633,14 +649,14 @@
   }
   .img-tip {
     font-family: 'Noto Serif SC', serif; font-size: 12.5px; letter-spacing: 0.16em;
-    color: var(--gold-300); text-align: center; line-height: 1.7;
+    color: var(--accent-300); text-align: center; line-height: 1.7;
   }
   .img-actions { display: flex; gap: 12px; }
   .img-actions a, .img-actions button {
     padding: 9px 22px; border-radius: 999px;
-    border: 1px solid rgba(232, 195, 122, 0.55);
-    background: rgba(232, 195, 122, 0.12);
-    color: var(--gold-100);
+    border: 1px solid rgba(184, 216, 230, 0.55);
+    background: rgba(184, 216, 230, 0.12);
+    color: var(--accent-100);
     font-family: 'Noto Serif SC', serif; font-size: 13px; letter-spacing: 0.14em;
     text-decoration: none; cursor: pointer;
   }
@@ -654,9 +670,9 @@
     display: flex; align-items: center; gap: 6px;
     padding: 8px 14px; border-radius: 999px;
     background: rgba(6, 20, 16, 0.52);
-    border: 1px solid rgba(232, 195, 122, 0.3);
+    border: 1px solid rgba(184, 216, 230, 0.3);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    color: var(--gold-300);
+    color: var(--accent-300);
     font-family: 'Noto Serif SC', serif; font-size: 12px; letter-spacing: 0.1em;
     white-space: nowrap;
   }
@@ -705,16 +721,16 @@
     .letter-seal { right: -10px; width: 52px; height: 52px; font-size: 23px; }
     .tag-body { font-size: 15px; }
     /* 竖屏底部控制条：加入缩放按钮后收紧，避免左右溢出 */
-    .tree-bar { gap: 10px; padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); flex-wrap: nowrap; }
+    .tree-bar { gap: 8px; padding: 4px 7px; flex-wrap: nowrap; max-width: calc(100vw - 24px); }
     .tree-bar .text-btn span { display: none; }
     .tree-bar .view-item b { font-size: 13px; letter-spacing: 0.06em; }
-    .tree-bar .theme-dots { padding-left: 6px; gap: 6px; margin-left: 0; }
+    .tree-bar .theme-dots { padding-left: 7px; gap: 6px; margin-left: 0; }
     .tree-bar .dot { width: 17px; height: 17px; }
     .tree-bar .tb-btn { white-space: nowrap; flex: none; }
-    .zoom-group { padding: 2px 3px; gap: 0; }
+    .zoom-group { padding: 0 0 0 7px; gap: 0; }
     .zoom-btn { width: 24px; height: 24px; }
     .zoom-level { min-width: 30px; font-size: 11px; }
-    #replayBtn { margin-left: auto; }
+    #replayBtn { margin-left: 0; padding: 4px 0 4px 9px; border-left: 1px solid rgba(184, 216, 230, 0.24); }
   }
   @media (max-height: 560px) {
     .gift-head { top: 4%; }
@@ -732,13 +748,13 @@
     font-family: 'Cormorant Garamond', serif; font-size: 13px; font-weight: 500;
     letter-spacing: 0.44em; text-indent: 0.44em;
     color: rgba(244, 228, 196, 0.92);
-    text-shadow: 0 0 12px rgba(232, 195, 122, 0.35);
+    text-shadow: 0 0 12px rgba(184, 216, 230, 0.35);
   }
-  .kicker .rule { width: 44px; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 195, 122, 0.75)); }
-  .kicker .rule.rev { background: linear-gradient(270deg, transparent, rgba(232, 195, 122, 0.75)); }
-  .orn-line { display: none; align-items: center; justify-content: center; gap: 12px; margin: 18px 0 2px; color: var(--gold-400); font-size: 12px; }
-  .orn-line span { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(232, 195, 122, 0.6)); }
-  .orn-line span:last-child { background: linear-gradient(270deg, transparent, rgba(232, 195, 122, 0.6)); }
+  .kicker .rule { width: 44px; height: 1px; background: linear-gradient(90deg, transparent, rgba(184, 216, 230, 0.75)); }
+  .kicker .rule.rev { background: linear-gradient(270deg, transparent, rgba(184, 216, 230, 0.75)); }
+  .orn-line { display: none; align-items: center; justify-content: center; gap: 12px; margin: 18px 0 2px; color: var(--accent-400); font-size: 12px; }
+  .orn-line span { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, rgba(184, 216, 230, 0.6)); }
+  .orn-line span:last-child { background: linear-gradient(270deg, transparent, rgba(184, 216, 230, 0.6)); }
   .orn-line i { font-style: normal; }
   .br-d { display: none; }
   .tabs-cam { display: none; flex: none; }
@@ -754,7 +770,7 @@
   .tb-btn {
     display: inline-flex; align-items: center; gap: 5px;
     padding: 7px 12px; border-radius: 999px;
-    border: 1px solid rgba(232, 195, 122, 0.28);
+    border: 1px solid rgba(184, 216, 230, 0.28);
     background: rgba(6, 20, 16, 0.52);
     backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     color: rgba(238, 244, 242, 0.9);
@@ -762,8 +778,8 @@
     cursor: pointer;
     transition: border-color .25s, background .25s, color .25s;
   }
-  .tb-btn svg { color: var(--gold-400); flex: none; transition: transform .25s; }
-  .tb-btn:hover, .view-wrap.open .tb-btn { border-color: rgba(244, 220, 168, 0.85); background: rgba(232, 195, 122, 0.12); color: var(--gold-100); }
+  .tb-btn svg { color: var(--accent-400); flex: none; transition: transform .25s; }
+  .tb-btn:hover, .view-wrap.open .tb-btn { border-color: rgba(215, 236, 245, 0.85); background: rgba(184, 216, 230, 0.12); color: var(--accent-100); }
   .view-wrap.open .tb-btn .chev { transform: rotate(180deg); }
 
   .view-menu {
@@ -771,7 +787,7 @@
     width: 268px; padding: 10px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 7px;
     background: rgba(5, 18, 15, 0.88);
-    border: 1px solid rgba(232, 195, 122, 0.32);
+    border: 1px solid rgba(184, 216, 230, 0.32);
     border-radius: 16px;
     backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -789,13 +805,13 @@
     font-family: 'Noto Serif SC', serif;
     transition: border-color .22s, background .22s, transform .22s;
   }
-  .view-item svg { flex: none; color: rgba(232, 195, 122, 0.75); }
+  .view-item svg { flex: none; color: rgba(184, 216, 230, 0.75); }
   .view-item b { display: block; font-weight: 500; font-size: 13px; letter-spacing: 0.1em; line-height: 1.2; }
   .view-item i { display: block; font-style: normal; font-family: 'Cormorant Garamond', serif; font-size: 10.5px; letter-spacing: 0.16em; color: var(--muted); margin-top: 1px; }
-  .view-item:hover { border-color: rgba(232, 195, 122, 0.4); background: rgba(232, 195, 122, 0.08); }
+  .view-item:hover { border-color: rgba(184, 216, 230, 0.4); background: rgba(184, 216, 230, 0.08); }
   .view-item:active { transform: scale(0.97); }
-  .view-item.active { border-color: rgba(232, 195, 122, 0.72); background: rgba(232, 195, 122, 0.13); }
-  .view-item.active svg { color: var(--gold-300); }
+  .view-item.active { border-color: rgba(184, 216, 230, 0.72); background: rgba(184, 216, 230, 0.13); }
+  .view-item.active svg { color: var(--accent-300); }
 
   /* 提示条：默认落在底部控制区上方（避开顶部倒计时、标题与树顶星） */
   .view-toast {
@@ -805,9 +821,9 @@
     padding: 7px 18px; border-radius: 999px;
     max-width: calc(100vw - 28px);
     background: rgba(5, 18, 15, 0.78);
-    border: 1px solid rgba(232, 195, 122, 0.4);
+    border: 1px solid rgba(184, 216, 230, 0.4);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    color: var(--gold-100);
+    color: var(--accent-100);
     font-family: 'Noto Serif SC', serif; font-size: 12.5px; letter-spacing: 0.22em; text-indent: 0.1em;
     white-space: nowrap; text-align: center;
     opacity: 0; pointer-events: none;
@@ -818,6 +834,65 @@
   body[data-state="gift"] .view-toast,
   body[data-state="trans"] .view-toast,
   body[data-state="back"] .view-toast { opacity: 0; }
+
+  /* ---------- 操作引导条与玩法面板 ---------- */
+  .guide-tip {
+    position: absolute; z-index: 22;
+    left: 50%; bottom: calc(126px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 8px);
+    max-width: calc(100vw - 28px);
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px 8px 16px; border-radius: 999px;
+    background: rgba(5, 18, 15, 0.86);
+    border: 1px solid rgba(184, 216, 230, 0.42);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+    color: var(--accent-100);
+    font-family: 'Noto Serif SC', serif; font-size: 12px; letter-spacing: 0.08em;
+    line-height: 1.5; text-align: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .45s ease, transform .45s ease;
+  }
+  .guide-tip.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .guide-tip .guide-more {
+    flex: none; padding: 3px 10px; border-radius: 999px;
+    border: 1px solid rgba(184, 216, 230, 0.48);
+    background: rgba(184, 216, 230, 0.14);
+    color: var(--accent-300); font-family: inherit; font-size: 11px; letter-spacing: 0.06em;
+    white-space: nowrap; cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .guide-tip .guide-more:hover { background: rgba(184, 216, 230, 0.24); color: #fff; }
+  body[data-state="gift"] .guide-tip,
+  body[data-state="trans"] .guide-tip,
+  body[data-state="back"] .guide-tip,
+  body[data-state="tree"].ui-hidden .guide-tip { opacity: 0; pointer-events: none; }
+
+  .help-pop {
+    position: absolute; z-index: 30;
+    top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+    left: max(16px, env(safe-area-inset-left));
+    width: min(296px, calc(100vw - 32px));
+    padding: 16px 18px 14px; border-radius: 14px;
+    background: rgba(5, 18, 15, 0.92);
+    border: 1px solid rgba(184, 216, 230, 0.38);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(230, 243, 250, 0.08);
+    color: var(--frost);
+    font-family: 'Noto Serif SC', serif;
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  }
+  .help-pop.show { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+  .help-pop h3 {
+    margin: 0 0 12px; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.24em; color: var(--accent-300);
+  }
+  .help-pop ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .help-pop li { display: flex; gap: 10px; font-size: 12px; line-height: 1.5; letter-spacing: 0.04em; }
+  .help-pop li b { flex: none; min-width: 82px; font-weight: 400; color: var(--accent-100); }
+  .help-pop li span { color: rgba(238, 244, 242, 0.82); }
 
   /* ---------- 手机横屏紧凑 ---------- */
   @media (max-height: 520px) and (max-width: 899px) {
@@ -832,6 +907,7 @@
     .btn-gold { padding: 11px 34px; }
     .btn-pill { padding: 9px 22px; }
     .view-toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
+    .guide-tip { bottom: calc(100px + env(safe-area-inset-bottom)); }
     .tag-modal { padding: 12px; }
     .letter-wrap { max-height: 92vh; overflow-y: auto; padding: 2px 4px 6px; }
     .letter-sheet { padding: 0 20px 24px; }
@@ -873,18 +949,19 @@
     .tree-caption { display: block; font-size: 17px; letter-spacing: 0.3em; margin-bottom: 12px; }
     #letterBtn {
       display: inline-flex; padding: 13px 32px;
-      background: linear-gradient(180deg, rgba(250, 238, 214, 0.97), rgba(230, 196, 140, 0.96));
-      color: #24331f; border: 1px solid rgba(255, 246, 226, 0.9);
-      box-shadow: 0 8px 30px rgba(232, 195, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      background: linear-gradient(180deg, rgba(244, 250, 253, 0.96), rgba(203, 224, 236, 0.95));
+      color: #172b34; border: 1px solid rgba(230, 243, 250, 0.9);
+      box-shadow: 0 8px 30px rgba(184, 216, 230, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
     }
-    #letterBtn svg { color: #8a6a34; }
-    #letterBtn:hover { box-shadow: 0 12px 36px rgba(232, 195, 122, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
+    #letterBtn svg { color: #4b7688; }
+    #letterBtn:hover { box-shadow: 0 12px 36px rgba(184, 216, 230, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.65); }
 
     /* 底部通栏控制条：相机图标 + 视角文字标签 | 配色点 ....... 提示 ....... 再看一次 */
     .tree-bar {
-      position: fixed; left: 0; right: 0; bottom: 18px;
-      padding: 0 max(14px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
+      position: fixed; left: 50%; right: auto; bottom: calc(16px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
       justify-content: flex-start; gap: 10px; flex-wrap: nowrap;
+      max-width: calc(100vw - 28px);
     }
     .tree-bar .text-btn span { display: none; }
     .tree-bar .view-item b { font-size: 13px; letter-spacing: 0.06em; }
@@ -905,28 +982,30 @@
       padding: 4px 1px; background: none; border: none; border-radius: 0;
       border-bottom: 1px solid transparent; gap: 0;
     }
-    .view-item:hover { background: none; border-color: transparent; border-bottom-color: rgba(232, 195, 122, 0.45); }
+    .view-item:hover { background: none; border-color: transparent; border-bottom-color: rgba(184, 216, 230, 0.45); }
     .view-item:active { transform: none; }
     .view-item svg, .view-item i { display: none; }
     .view-item b { font-weight: 400; font-size: 14px; letter-spacing: 0.14em; color: rgba(238, 244, 242, 0.82); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); }
-    .view-item.active { background: none; border: none; border-bottom: 1px solid rgba(232, 195, 122, 0.85); }
-    .view-item.active b { color: #f4dca8; }
+    .view-item.active { background: none; border: none; border-bottom: 1px solid rgba(184, 216, 230, 0.85); }
+    .view-item.active b { color: #d9e8ee; }
     .theme-dots {
-      background: none; border: none; border-left: 1px solid rgba(255, 255, 255, 0.24); border-radius: 0;
-      padding: 0 0 0 18px; backdrop-filter: none; -webkit-backdrop-filter: none; margin-left: 2px;
+      background: none; border: none; border-left: 1px solid rgba(184, 216, 230, 0.24); border-radius: 0;
+      padding: 0 0 0 16px; backdrop-filter: none; -webkit-backdrop-filter: none;
     }
     .bar-hint { display: none; }
-    .tree-bar { gap: 12px; padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
-    .zoom-group { padding: 2px 3px; gap: 0; }
+    .tree-bar { gap: 12px; padding: 5px 12px; }
+    .zoom-group { padding: 0 0 0 12px; gap: 0; }
     .zoom-btn { width: 24px; height: 24px; }
     .zoom-level { min-width: 32px; font-size: 11px; }
-    #replayBtn { margin-left: auto; }
+    #replayBtn { margin-left: 0; padding: 4px 0 4px 14px; border-left: 1px solid rgba(184, 216, 230, 0.24); }
     /* 桌面分屏：提示条落在树下方雪地前景、底部控制条上方，居中于树舞台 */
     .view-toast {
       left: var(--stage-cx);
       bottom: calc(74px + env(safe-area-inset-bottom));
       max-width: 42vw;
     }
+    .guide-tip { left: var(--stage-cx); bottom: calc(74px + env(safe-area-inset-bottom)); }
+    .help-pop { top: calc(max(20px, env(safe-area-inset-top)) + 52px); right: max(22px, env(safe-area-inset-right)); left: auto; }
   }
   @media (min-width: 900px) and (min-aspect-ratio: 23/20) and (max-height: 780px) {
     .tree-head { top: 8%; }
@@ -939,8 +1018,7 @@
   }
   @media (min-width: 900px) and (max-width: 1140px) and (min-aspect-ratio: 23/20) {
     .bar-hint { display: none; }
-    #replayBtn { margin-left: auto; }
-    .tree-bar { gap: 12px; }
+    .tree-bar { gap: 10px; }
     .view-menu { gap: 12px; }
   }
 
@@ -1116,10 +1194,11 @@
   <div class="grain"></div>
   <div class="panel-scrim"></div>
 
+  <div class="bottom-scrim" aria-hidden="true"></div>
   <div class="ui">
     <!-- 圣诞倒计时 -->
     <div id="xmasCount" class="xmas-count" aria-live="off"></div>
-    <!-- 顶栏：音乐 / 全屏 -->
+    <!-- 顶栏：音乐 / 全屏 / 玩法 -->
     <div class="top-bar">
       <button id="musicBtn" class="circle-btn music-btn" title="播放/暂停音乐" aria-label="音乐开关">
         <span class="eq"><i></i><i></i><i></i><i></i></span>
@@ -1132,8 +1211,24 @@
           <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
         </svg>
       </button>
+      <button id="helpBtn" class="circle-btn help-btn" title="玩法说明" aria-label="玩法说明" aria-expanded="false" aria-controls="helpPop">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2 1-1.2 1.8"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none"/>
+        </svg>
+      </button>
     </div>
     <div id="musicTip" class="music-tip">轻触屏幕 · 开启音乐</div>
+    <div id="helpPop" class="help-pop" role="dialog" aria-label="玩法说明">
+      <h3>玩法说明</h3>
+      <ul>
+        <li><b>点挂饰</b><span>收一句圣诞祝福</span></li>
+        <li><b>点树下小礼盒</b><span>拆一份心意</span></li>
+        <li><b>点树顶雪花</b><span>重读来信</span></li>
+        <li><b>点空白雪夜</b><span>绽放烟花</span></li>
+        <li><b>点树身</b><span>聚成爱心</span></li>
+        <li><b>拖动 / 滚轮双指</b><span>旋转 / 缩放</span></li>
+      </ul>
+    </div>
 
     <!-- 第一幕：礼物盒 -->
     <div id="giftUi" class="layer show">
@@ -1205,7 +1300,7 @@
           </div>
           <div class="theme-dots" role="group" aria-label="切换配色">
             <button class="dot dot-pine active" data-theme="pine" title="墨松夜" aria-label="墨松夜"></button>
-            <button class="dot dot-gold" data-theme="gold" title="鎏金夜" aria-label="鎏金夜"></button>
+            <button class="dot dot-moon" data-theme="moon" title="月白夜" aria-label="月白夜"></button>
             <button class="dot dot-ice" data-theme="ice" title="霜蓝夜" aria-label="霜蓝夜"></button>
             <button class="dot dot-noel" data-theme="noel" title="冬青夜" aria-label="冬青夜"></button>
           </div>
@@ -1218,7 +1313,6 @@
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </button>
           </div>
-          <span class="bar-hint">拖动旋转 · 双指/滚轮缩放 · 点树成心</span>
           <button id="replayBtn" class="text-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/>
@@ -1231,6 +1325,10 @@
   </div>
 
   <div id="viewToast" class="view-toast">视角 · 全景</div>
+  <div id="guideTip" class="guide-tip">
+    <span>拖动旋转 · 点挂饰收祝福 · 点树成心</span>
+    <button id="guideMoreBtn" class="guide-more" type="button">? 全部玩法</button>
+  </div>
 
   <!-- 来信：信封 → 拆开 → 信纸 -->
   <div id="tagModal" class="tag-modal mail-modal" role="dialog" aria-modal="true" aria-label="给小莹的来信">
@@ -1527,7 +1625,7 @@
      0. 背景音乐：自动播放尝试 → 被拦截时首次交互解锁
      ========================================================= */
   const TARGET_VOL = 0.55;
-  const bgm = new Audio('./mp3/圣诞歌 .ogg');
+  const bgm = new Audio('./mp3/2.mp3');
   bgm.loop = true;
   bgm.preload = 'none';
   bgm.volume = 0;
@@ -1738,17 +1836,18 @@
 
     const hemi = new THREE.HemisphereLight(0xcdeee0, 0x0a1410, 0.62);
     scene.add(hemi);
-    const sun = new THREE.DirectionalLight(0xffe6bc, 2.3);
+    const sun = new THREE.DirectionalLight(0xe8f3ff, 2.1);
     sun.position.set(4, 7, 8);
     scene.add(sun);
     const mintLight = new THREE.PointLight(0x4fd6a0, 26, 24, 2);
     mintLight.position.set(-5, 2.5, 5);
     scene.add(mintLight);
-    const warmLight = new THREE.PointLight(0xffb86b, 18, 24, 2);
-    warmLight.position.set(4.5, 5, 2);
-    scene.add(warmLight);
-    // 树脚暖光：照亮礼盒、雪面与低处彩球
-    const baseLight = new THREE.PointLight(0xffc27a, 24, 15, 2);
+    // 冷调补光：替代原暖黄侧光，避免雪面与树脚发黄
+    const rimLight = new THREE.PointLight(0xa8d8f0, 13, 24, 2);
+    rimLight.position.set(4.5, 5, 2);
+    scene.add(rimLight);
+    // 树脚冷光：照亮礼盒、雪面与低处挂饰
+    const baseLight = new THREE.PointLight(0xcfe6f5, 16, 15, 2);
     baseLight.position.set(0, -4.8, 2.8);
     scene.add(baseLight);
 
@@ -2654,7 +2753,7 @@
       out[2] += (Math.random() - 0.5) * 2 * jitter;
     }
 
-    /* ---------- 粒子分层 + 3D 彩球挂点 ---------- */
+    /* ---------- 粒子分层 + 3D 挂饰挂点 ---------- */
     const S_FILL = 0, S_DARK = 1, S_BRIGHT = 2, S_SNOW = 3, S_GLINT = 4;
     const S_ORN_A = 5, S_ORN_B = 6, S_HALO_A = 7, S_HALO_B = 8, S_SPIRE = 9;
 
@@ -3029,32 +3128,32 @@
     /* ---------- 主题配色（粒子 + 环境联动） ---------- */
     const THEMES = {
       pine: {
-        fill:    ['#072a1d', '#0f402d'],
-        dark:    ['#0c4a31', '#176342'],
-        bright:  ['#157a4c', '#33a86f'],
-        snow:    ['#ffffff', '#eaf4ff'],
-        ornA:    ['#ffe6ad', '#d9a24a'],
-        ornB:    ['#ffb27a', '#e0673a'],
-        glint:   ['#fff6dc', '#ffcf7a'],
-        garland: ['#fff2cc', '#f0b04a'],
-        balls:    ['#f2c96b', '#e8743a', '#ffffff', '#d9412f', '#f4dca8'],
-        fw:      ['#ffd27a', '#8fe3b0', '#f4f0e0'],
-        heart:   ['#ff5fa2', '#ffd3e6', '#ffb48f', '#ffe6b0'],
-        env: { fog: '#08191b', ground: '#ffffff', pine: '#123a2e', pineSnow: '#7e97ab', mound: '#7f9ab0', hemi: '#cdeee0', sun: '#ffe6bc', lamp: '#ffcf8a' }
+        fill:    ['#072a20', '#0f4032'],
+        dark:    ['#0b4a38', '#17684f'],
+        bright:  ['#1a805e', '#3fb58c'],
+        snow:    ['#ffffff', '#e6f2ff'],
+        ornA:    ['#ffffff', '#cfe8f5'],
+        ornB:    ['#f0d0a8', '#c49464'],
+        glint:   ['#f4fbff', '#b8e2f0'],
+        garland: ['#eef8ff', '#9fd7e8'],
+        balls:    ['#ffffff', '#cfeaff', '#e8cfa8', '#9fdcff', '#eef4f2'],
+        fw:      ['#b8e8ff', '#8fe3b0', '#f4f8fa'],
+        heart:   ['#6fc9ff', '#dff2ff', '#f0d4b0', '#ffffff'],
+        env: { fog: '#08191b', ground: '#f4faff', pine: '#103a30', pineSnow: '#8fa9bd', mound: '#8aa6ba', hemi: '#d6f0f0', sun: '#e6f4ff', lamp: '#d8efff' }
       },
-      gold: {
-        fill:    ['#34270c', '#523c14'],
-        dark:    ['#8a6220', '#c4923a'],
-        bright:  ['#f0bb5a', '#ffe6ad'],
-        snow:    ['#ffffff', '#fff3dc'],
-        ornA:    ['#ffffff', '#ffe9c2'],
-        ornB:    ['#ff9a86', '#e2533a'],
-        glint:   ['#fff8e6', '#ffd27a'],
-        garland: ['#fff6e0', '#f2b45a'],
-        balls:    ['#f6e2b3', '#ffffff', '#e8c37a', '#ff9a86', '#d2a355'],
-        fw:      ['#ffd27a', '#ffb86b', '#fff3dc'],
-        heart:   ['#ffb84d', '#fff0d2', '#ff9352', '#ffe9a8'],
-        env: { fog: '#191408', ground: '#ffe9c4', pine: '#3a2e12', pineSnow: '#b89f78', mound: '#b39c76', hemi: '#f2e2c0', sun: '#ffd9a0', lamp: '#ffc070' }
+      moon: {
+        fill:    ['#162736', '#244159'],
+        dark:    ['#2c5370', '#4a829f'],
+        bright:  ['#75b2d1', '#d8efff'],
+        snow:    ['#ffffff', '#e4f3ff'],
+        ornA:    ['#ffffff', '#d9e8f5'],
+        ornB:    ['#f0d0a8', '#c49464'],
+        glint:   ['#ffffff', '#cce8ff'],
+        garland: ['#f2f9ff', '#b9d6e8'],
+        balls:    ['#ffffff', '#d9e8f5', '#e8cfa8', '#9fdcff', '#eef4f2'],
+        fw:      ['#cce8ff', '#9fdcff', '#ffffff'],
+        heart:   ['#8fd0ff', '#e6f4ff', '#f0d8b8', '#ffffff'],
+        env: { fog: '#0c1824', ground: '#f0f7ff', pine: '#1c3d4d', pineSnow: '#9db6c9', mound: '#96afc2', hemi: '#dcecf8', sun: '#e8f3ff', lamp: '#d8efff' }
       },
       ice: {
         fill:    ['#0c2c3c', '#164a5f'],
@@ -3062,13 +3161,13 @@
         bright:  ['#4ab8de', '#b8ecff'],
         snow:    ['#ffffff', '#dff4ff'],
         ornA:    ['#ffffff', '#cfeaff'],
-        ornB:    ['#ffd98a', '#e0a85a'],
+        ornB:    ['#f0d8b8', '#c9a37a'],
         glint:   ['#f4fbff', '#9fdcff'],
         garland: ['#f0fbff', '#8fd4f0'],
-        balls:    ['#ffffff', '#cfeaff', '#ffd98a', '#9fdcff', '#eef4f2'],
-        fw:      ['#9fdcff', '#ffffff', '#ffd98a'],
+        balls:    ['#ffffff', '#cfeaff', '#f0d8b8', '#9fdcff', '#eef4f2'],
+        fw:      ['#9fdcff', '#ffffff', '#e8f4ff'],
         heart:   ['#6fcbff', '#e4f6ff', '#a9dcff', '#bfe9ff'],
-        env: { fog: '#06161f', ground: '#dff2ff', pine: '#12384a', pineSnow: '#8fb0c4', mound: '#86a6ba', hemi: '#cfe8f5', sun: '#e6f2ff', lamp: '#ffd49a' }
+        env: { fog: '#06161f', ground: '#dff2ff', pine: '#12384a', pineSnow: '#8fb0c4', mound: '#86a6ba', hemi: '#cfe8f5', sun: '#e6f2ff', lamp: '#d8efff' }
       },
       noel: {
         fill:    ['#072a1d', '#0f402d'],
@@ -3076,13 +3175,13 @@
         bright:  ['#147748', '#2fa36a'],
         snow:    ['#ffffff', '#eef4ff'],
         ornA:    ['#ff8a76', '#d93a30'],
-        ornB:    ['#ffe6ad', '#d9a24a'],
-        glint:   ['#fff1d6', '#ffb8a0'],
-        garland: ['#fff2cc', '#f0b04a'],
-        balls:    ['#ff8a76', '#ffe6ad', '#f4dca8', '#e0673a', '#c9463b'],
-        fw:      ['#ff8a76', '#ffe6ad', '#8ee0ac'],
-        heart:   ['#ff5a4e', '#ffd6cc', '#ff8a76', '#ffe6ad'],
-        env: { fog: '#1a0e0c', ground: '#ffe9e2', pine: '#1a3a2c', pineSnow: '#a89290', mound: '#a08a86', hemi: '#f0d8d0', sun: '#ffe2c8', lamp: '#ffb070' }
+        ornB:    ['#f0d8b8', '#c49464'],
+        glint:   ['#f4fbff', '#b8e0e8'],
+        garland: ['#f4faff', '#a8dcce'],
+        balls:    ['#ff8a76', '#eef4f2', '#f0d8b8', '#9fdcff', '#ffffff'],
+        fw:      ['#ff8a76', '#eef4f2', '#8ee0ac'],
+        heart:   ['#ff5a4e', '#ffe0d8', '#f0d8b8', '#ffffff'],
+        env: { fog: '#141016', ground: '#f7f2f4', pine: '#1a3a2c', pineSnow: '#a8b4c4', mound: '#a2aebc', hemi: '#e4e8f2', sun: '#eef2ff', lamp: '#e2efff' }
       }
     };
 
@@ -3143,7 +3242,7 @@
       geo.attributes.aColor.needsUpdate = true;
     }
 
-    // 爱心形态配色：主色 / 暖色 / 金色 / 星白，随主题联动
+    // 爱心形态配色：主色 / 辅色 / 点缀 / 星白，随主题联动
     function applyHeartColors(geo, cloud, tc) {
       const arr = geo.attributes.aHeartColor.array;
       const hc = tc.heart;
@@ -3444,11 +3543,11 @@
       g.setAttribute('aPhase', new THREE.BufferAttribute(pha, 1));
       return g;
     }
-    // 线性空间色板（OutputPass 统一做色调映射与 sRGB 输出）
-    const cRingGold = new THREE.Color('#ffe2a8');
+    // 线性空间色板（OutputPass 统一做色调映射与 sRGB 输出）：冷主调 + 微暖锚点
+    const cRingSilver = new THREE.Color('#dcefff');
     const cRingCyan = new THREE.Color('#9fe6e0');
-    const cWarm = new THREE.Color('#ffd08a');
-    const cWarmDeep = new THREE.Color('#ffaa5c');
+    const cFrost = new THREE.Color('#c8e4f2');
+    const cChampagne = new THREE.Color('#eed9bc');
     const cSnow = new THREE.Color('#f2fbff');
     const cIce = new THREE.Color('#a8dcec');
 
@@ -3513,7 +3612,7 @@
     }
     const snowMoundSpots = [
       // 6 个大而平缓的雪丘：压低 sf，去掉规则半球感
-      [-7.6, 3.0, 4.6, 0.24], [8.0, 2.4, 4.4, 0.22], [-5.4, -7.2, 5.2, 0.20],
+      [-9.2, 3.0, 3.8, 0.26], [9.4, 2.4, 3.6, 0.24], [-5.4, -7.2, 5.2, 0.20],
       [5.8, -7.8, 4.8, 0.21], [-10.5, -1.8, 3.8, 0.20], [10.8, -2.4, 4.0, 0.20],
       // 8 个小雪包：贴地、低矮，只做雪面细碎起伏
       [-3.6, 6.4, 1.9, 0.16], [3.9, 6.8, 2.0, 0.16], [-8.6, -3.2, 2.2, 0.15], [9.0, -3.6, 2.1, 0.15],
@@ -3614,19 +3713,19 @@
     addRidge(45, 3.4, 6.2, '#102630', '#20424d', 4.2);
     addRidge(34, 2.0, 4.0, '#14303a', '#274d58', 7.9);
 
-    /* ---------- 暖光小路灯：仅保留远景两盏，灯柱 + 灯球 + 光晕 + 地面暖光池；树边两盏已删，避免暖光洗淡树身 ---------- */
+    /* ---------- 月白小路灯：仅保留远景两盏，灯柱 + 灯球 + 光晕 + 地面冷月光池；树边两盏已删，避免洗淡树身 ---------- */
     const lanternPostMat = trackFade(new THREE.MeshStandardMaterial({ color: 0x1c2a2e, roughness: 0.8, metalness: 0.3 }));
-    const lanternOrbMat = trackFade(new THREE.MeshBasicMaterial({ color: 0xffdca6, toneMapped: false, fog: false }), 1);
+    const lanternOrbMat = trackFade(new THREE.MeshBasicMaterial({ color: 0xd8efff, toneMapped: false, fog: false }), 1);
     const lanternGlowMats = [];
-    function makeWarmPoolTexture(size = 256) {
+    function makeMoonPoolTexture(size = 256) {
       const c = document.createElement('canvas');
       c.width = c.height = size;
       const ctx = c.getContext('2d');
       const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      g.addColorStop(0.00, 'rgba(255,236,200,0.85)');
-      g.addColorStop(0.30, 'rgba(255,200,130,0.42)');
-      g.addColorStop(0.65, 'rgba(255,160,90,0.12)');
-      g.addColorStop(1.00, 'rgba(255,150,80,0)');
+      g.addColorStop(0.00, 'rgba(232,246,255,0.80)');
+      g.addColorStop(0.30, 'rgba(184,222,245,0.38)');
+      g.addColorStop(0.65, 'rgba(140,196,228,0.10)');
+      g.addColorStop(1.00, 'rgba(120,180,220,0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, size, size);
       const tex = new THREE.CanvasTexture(c);
@@ -3634,9 +3733,9 @@
       return tex;
     }
     const lanternPoolMat = trackFade(new THREE.MeshBasicMaterial({
-      map: makeWarmPoolTexture(), color: 0xffcf8a, transparent: true, opacity: 0,
+      map: makeMoonPoolTexture(), color: 0xd8efff, transparent: true, opacity: 0,
       depthWrite: false, blending: THREE.AdditiveBlending, fog: false
-    }), 0.7);
+    }), 0.65);
     const lPostGeo = new THREE.CylinderGeometry(0.05, 0.085, 1, 6);
     const lBaseGeo = new THREE.CylinderGeometry(0.16, 0.22, 0.14, 6);
     const lCapGeo = new THREE.ConeGeometry(0.3, 0.26, 6);
@@ -3662,7 +3761,7 @@
       cap.position.y = h + 0.36;
       lg.add(cap);
       const gm = new THREE.SpriteMaterial({
-        map: dotTex, color: 0xffcf8a, transparent: true, opacity: 0,
+        map: dotTex, color: 0xd8efff, transparent: true, opacity: 0,
         blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
       });
       gm.userData.baseOpacity = 0.75;
@@ -3682,7 +3781,7 @@
       lg.position.set(lx, GROUND_Y - 0.02, lz);
       snowScene.add(lg);
       if (hasLight) {
-        const pl = new THREE.PointLight(0xffb066, 14, 9, 2);
+        const pl = new THREE.PointLight(0xb8dfff, 10, 9, 2);
         pl.position.set(lx, GROUND_Y + h + 0.1, lz);
         snowScene.add(pl);
       }
@@ -3699,7 +3798,7 @@
         const roll = Math.random();
         return {
           x: Math.cos(a) * rr, y: GROUND_Y + 0.04 + Math.random() * 0.28, z: Math.sin(a) * rr,
-          c: roll < 0.6 ? cRingGold : cRingCyan,
+          c: roll < 0.6 ? cRingSilver : cRingCyan,
           s: 1.6 + Math.random() * 2.4, ph: a * 4 + Math.random()
         };
       });
@@ -3718,7 +3817,7 @@
         const rc = Math.random();
         return {
           x: Math.cos(a) * rr, y: GROUND_Y + 0.03 + Math.random() * 0.26, z: Math.sin(a) * rr,
-          c: rc < 0.42 ? cSnow : (rc < 0.72 ? cIce : (rc < 0.9 ? cRingGold : cWarm)),
+          c: rc < 0.42 ? cSnow : (rc < 0.72 ? cIce : (rc < 0.94 ? cRingSilver : cChampagne)),
           s: 0.9 + Math.random() * 1.5, ph: a * 3 + Math.random() * 6
         };
       });
@@ -3740,7 +3839,7 @@
           x: p.x + (Math.random() - 0.5) * 0.16,
           y: p.y + (isBulb ? 0.20 : Math.sin(t * 22) * 0.06 + Math.random() * 0.12),
           z: p.z + (Math.random() - 0.5) * 0.16,
-          c: isBulb ? cRingGold : (Math.random() < 0.5 ? cSnow : cIce),
+          c: isBulb ? cRingSilver : (Math.random() < 0.5 ? cSnow : cIce),
           s: isBulb ? 3.4 + Math.random() * 1.6 : 1.1 + Math.random() * 1.0,
           ph: t * 30 + Math.random() * 0.8
         };
@@ -3754,7 +3853,7 @@
     addLightTrail([[1.6, 12.2], [3.0, 10.2], [4.3, 8.0], [4.4, 5.8], [3.4, 3.8], [2.6, 2.6]], 120);
     addLightTrail([[-1.8, 12.0], [-3.2, 9.8], [-4.2, 7.6], [-4.0, 5.4], [-3.0, 3.6], [-2.2, 2.4]], 115);
 
-    /* ---------- 远处村落灯火（树两侧隐约可见的暖色窗光） ---------- */
+    /* ---------- 远处村落灯火（树两侧隐约可见的冷白窗光） ---------- */
     {
       const VILLAGE_N = 24;
       const villageGeo = buildTwinkleGeo(VILLAGE_N, () => {
@@ -3763,7 +3862,7 @@
         const roll = Math.random();
         return {
           x, y: GROUND_Y + 0.5 + Math.random() * 2.4, z,
-          c: roll < 0.55 ? cSnow : (roll < 0.85 ? cIce : cRingGold),
+          c: roll < 0.55 ? cSnow : (roll < 0.85 ? cIce : cRingSilver),
           s: 1.6 + Math.random() * 2.0, ph: Math.random() * 30
         };
       });
@@ -3776,15 +3875,18 @@
 
     /* ---------- 静谧角落：雪人 + 覆雪长椅 + 一串脚印 ---------- */
     {
-      // 材质：雪白（与雪面融合）、冷木灰、香槟金点缀、深灰树枝
+      // 材质：雪白（与雪面融合）、冷木灰、银霜纽扣、胡萝卜暖橙点缀、深灰树枝
       const cornerSnow = trackFade(new THREE.MeshStandardMaterial({
         color: 0xdfeaf0, roughness: 1.0, metalness: 0
       }), 0.9);
       const cornerWood = trackFade(new THREE.MeshStandardMaterial({
         color: 0x4a5a60, roughness: 0.9, metalness: 0.05
       }), 0.9);
-      const cornerGold = trackFade(new THREE.MeshStandardMaterial({
-        color: 0xe8c37a, roughness: 0.4, metalness: 0.55
+      const cornerSilver = trackFade(new THREE.MeshStandardMaterial({
+        color: 0xb8cdd8, roughness: 0.4, metalness: 0.55
+      }), 0.9);
+      const cornerCarrot = trackFade(new THREE.MeshStandardMaterial({
+        color: 0xe08b52, roughness: 0.85, metalness: 0
       }), 0.9);
       const cornerDark = trackFade(new THREE.MeshStandardMaterial({
         color: 0x223038, roughness: 1.0, metalness: 0
@@ -3793,9 +3895,9 @@
         color: 0x8fa9b8, transparent: true, opacity: 0.0, depthWrite: false, fog: false
       }), 0.42);
 
-      /* 雪人：近景左侧，两球叠放 + 树枝手 + 香槟金纽扣 */
+      /* 雪人：近景左侧，两球叠放 + 树枝手 + 银霜纽扣 */
       const snowman = new THREE.Group();
-      snowman.position.set(-7.2, GROUND_Y + 0.92, 3.2);
+      snowman.position.set(-7.2, GROUND_Y + 0.78, 3.2);
       snowman.rotation.y = 0.35;
       const sBallGeo = new THREE.SphereGeometry(1, 18, 14);
       const body = new THREE.Mesh(sBallGeo, cornerSnow);
@@ -3813,13 +3915,13 @@
         eye.position.set(ex, 1.43, 0.38);
         snowman.add(eye);
       });
-      const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.32, 6), cornerGold);
+      const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.32, 6), cornerCarrot);
       nose.rotation.x = Math.PI / 2;
       nose.position.set(0, 1.33, 0.48);
       snowman.add(nose);
       // 纽扣
       [1.02, 0.78].forEach(by => {
-        const btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), cornerGold);
+        const btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), cornerSilver);
         btn.position.set(0, by, 0.60);
         btn.scale.set(1, 1, 0.5);
         snowman.add(btn);
@@ -3846,7 +3948,7 @@
 
       /* 覆雪长椅：近景右侧，冷木灰 + 顶面雪 */
       const bench = new THREE.Group();
-      bench.position.set(7.0, GROUND_Y + 0.72, 3.4);
+      bench.position.set(7.0, GROUND_Y + 0.56, 3.4);
       bench.rotation.y = -0.32;
       const seat = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.14, 0.78), cornerWood);
       seat.position.y = 0.58;
@@ -3987,7 +4089,7 @@
       /* 小雪人：大雪人右前方雪坡上，约 0.55 倍体量 */
       {
         const small = new THREE.Group();
-        small.position.set(-7.8, GROUND_Y + 0.80, 5.2);
+        small.position.set(-7.8, GROUND_Y + 0.67, 5.2);
         small.rotation.y = -0.45;
         const S = 0.55;
         const bodyS = new THREE.Mesh(sBallGeo, cornerSnow);
@@ -4004,13 +4106,13 @@
           eye.scale.setScalar(S);
           small.add(eye);
         });
-        const noseS = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.32, 6), cornerGold);
+        const noseS = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.32, 6), cornerCarrot);
         noseS.rotation.x = Math.PI / 2;
         noseS.position.set(0, 1.33 * S, 0.48 * S);
         noseS.scale.setScalar(S);
         small.add(noseS);
         [1.02, 0.78].forEach(by => {
-          const btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), cornerGold);
+          const btn = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), cornerSilver);
           btn.position.set(0, by * S, 0.60 * S);
           btn.scale.set(S, S, S * 0.5);
           small.add(btn);
@@ -4088,6 +4190,30 @@
     const miniGiftGroup = new THREE.Group();
     const miniGiftMats = [];
 
+    // 按雪丘曲面估算礼盒 footprint 下的最高雪面，让礼盒稳稳坐在雪上而不是陷进去
+    function snowHeightAt(x, z) {
+      let top = 0;
+      for (const [sx, sz, sr, sf] of snowMoundSpots) {
+        const dd = Math.hypot(x - sx, z - sz);
+        if (dd < sr) {
+          const h = -0.04 + sr * sf * 0.97 * 1.13 * Math.sqrt(1 - (dd / sr) * (dd / sr));
+          if (h > top) top = h;
+        }
+      }
+      return top;
+    }
+    function snowLiftForGift(x, z, w, d, rotY) {
+      const cs = Math.cos(rotY), sn = Math.sin(rotY);
+      let top = 0;
+      for (const fx of [-0.5, 0, 0.5]) {
+        for (const fz of [-0.5, 0, 0.5]) {
+          const lx = fx * w, lz = fz * d;
+          top = Math.max(top, snowHeightAt(x + lx * cs + lz * sn, z - lx * sn + lz * cs));
+        }
+      }
+      return Math.max(0.06, top + 0.05);
+    }
+
     function makeMiniGift(x, z, w, h, d, color, topColor, ribbonColor, rotY) {
       const g = new THREE.Group();
       const side = new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0.08, transparent: true, opacity: 0 });
@@ -4115,7 +4241,8 @@
 
       g.add(bowL, bowR, knot);
 
-      g.position.set(x, TREE_BOTTOM - 0.06 + h / 2, z);
+      const lift = snowLiftForGift(x, z, w, d, rotY);
+      g.position.set(x, GROUND_LOCAL + lift + h / 2, z);
       g.rotation.y = rotY;
       return g;
     }
@@ -4124,12 +4251,12 @@
       makeMiniGift(-3.6, 2.6, 1.9, 1.3, 1.7, '#7d1f24', '#a82e33', '#e8c37a',  0.35),
       makeMiniGift(-1.6, 4.1, 1.3, 1.0, 1.3, '#0f4433', '#17604a', '#e8c37a', -0.30),
       makeMiniGift( 2.9, 3.2, 2.0, 1.5, 1.8, '#0f4433', '#1b6e54', '#c9463b', -0.50),
-      makeMiniGift( 4.4, 1.2, 1.2, 0.95, 1.2, '#b98f4a', '#dbb876', '#8f2a26',  0.70),
+      makeMiniGift( 4.4, 1.2, 1.2, 0.95, 1.2, '#6d8b9c', '#a8c4d4', '#8f2a26',  0.70),
       makeMiniGift( 1.2, 4.6, 1.1, 0.85, 1.0, '#7d1f24', '#a82e33', '#e8c37a',  0.15),
       makeMiniGift(-5.0, 0.6, 1.2, 0.90, 1.1, '#123c4a', '#1c5a6e', '#e8c37a',  0.90),
       makeMiniGift(-4.0, -1.6, 1.8, 1.25, 1.6, '#7d1f24', '#a82e33', '#e8c37a', -0.40),
       makeMiniGift( 3.8, -2.4, 1.7, 1.15, 1.5, '#0f4433', '#1b6e54', '#e8c37a',  0.55),
-      makeMiniGift( 0.4, -4.6, 1.6, 1.20, 1.5, '#b98f4a', '#dbb876', '#8f2a26',  0.20)
+      makeMiniGift( 0.4, -4.6, 1.6, 1.20, 1.5, '#6d8b9c', '#a8c4d4', '#8f2a26',  0.20)
     ].forEach(g => miniGiftGroup.add(g));
 
     treeGroup.add(miniGiftGroup);
@@ -4248,7 +4375,7 @@
 
     const topSparklesMat = new THREE.PointsMaterial({
       map: dotTex, size: 0.5, transparent: true, opacity: 0.9,
-      blending: THREE.AdditiveBlending, depthWrite: false, color: 0xffe9c4, fog: false
+      blending: THREE.AdditiveBlending, depthWrite: false, color: 0xe8f4ff, fog: false
     });
     const topSparklesGeo = new THREE.BufferGeometry();
     const tspCount = 52;
@@ -4276,7 +4403,7 @@
     const sfPhase = new Float32Array(STARFIELD);
     const sfWhite = new THREE.Color('#ffffff');
     const sfMint = new THREE.Color('#b6ecd4');
-    const sfGold = new THREE.Color('#ffe6b8');
+    const sfIce = new THREE.Color('#cce8ff');
 
     for (let i = 0; i < STARFIELD; i++) {
       const i3 = i * 3;
@@ -4284,7 +4411,7 @@
       sfPos[i3 + 1] = 8 + Math.random() * 34;
       sfPos[i3 + 2] = -90 + Math.random() * 55;
       const r = Math.random();
-      tmpColor.copy(r < 0.50 ? sfWhite : (r < 0.80 ? sfMint : sfGold));
+      tmpColor.copy(r < 0.50 ? sfWhite : (r < 0.80 ? sfMint : sfIce));
       tmpColor.lerp(white, Math.random() * 0.3);
       sfCol[i3] = tmpColor.r; sfCol[i3 + 1] = tmpColor.g; sfCol[i3 + 2] = tmpColor.b;
       sfSize[i] = Math.random() < 0.12 ? (2.6 + Math.random() * 1.6) : (1.2 + Math.random() * 1.4);
@@ -4385,7 +4512,7 @@
     const snowSeed = new Float32Array(SNOW);
     const snowWhite = new THREE.Color('#ffffff');
     const snowIce = new THREE.Color('#d6efe6');
-    const snowGold = new THREE.Color('#ffeccb');
+    const snowSilver = new THREE.Color('#d8eeff');
 
     for (let i = 0; i < SNOW; i++) {
       const i3 = i * 3;
@@ -4400,7 +4527,7 @@
       snowSpin[i * 2]     = Math.random() * Math.PI * 2;
       snowSpin[i * 2 + 1] = (Math.random() < 0.5 ? -1 : 1) * (0.12 + Math.random() * 0.42);
       snowSeed[i] = Math.random();
-      const c = Math.random() < 0.24 ? snowIce : (Math.random() < 0.10 ? snowGold : snowWhite);
+      const c = Math.random() < 0.24 ? snowIce : (Math.random() < 0.10 ? snowSilver : snowWhite);
       snowCol[i3] = c.r; snowCol[i3 + 1] = c.g; snowCol[i3 + 2] = c.b;
     }
 
@@ -4675,6 +4802,8 @@
         // 视角菜单展开 / 正在拖拽 / 来信打开时暂不隐藏
         if (document.body.classList.contains('dragging') ||
             tagModal.classList.contains('open') ||
+            helpPop.classList.contains('show') ||
+            guideTip.classList.contains('show') ||
             (viewWrap && viewWrap.classList.contains('open'))) {
           showTreeUi();
           return;
@@ -4730,7 +4859,7 @@
       sharedU.uProgress.value = clamp01((t - T_PART_START) / T_PART_DUR) * 1.001;
       sharedU.uTreeAlpha.value = 1;
 
-      // 彩球随枝层到达错峰弹出
+      // 挂饰随枝层到达错峰弹出
       for (let i = 0; i < BALL_N; i++) {
         const b = ballData[i];
         const kk = clamp01((t - b.delay) / 0.45);
@@ -4771,7 +4900,7 @@
       camLookY = 0.6;
       starFade = Math.max(starFade, 0.9);
       treeGroup.rotation.set(0, 0, 0);
-      // 彩球到位
+      // 挂饰到位
       setBallsAll(1);
       ballMeshesVisible(true);
       // 重置自由旋转与爱心状态
@@ -4850,7 +4979,7 @@
       setOpacity(giftLidMats, kin);
       setOpacity(giftTagMats, kin);
       heroFxAlpha = kin;
-      // 彩球随树体一起收掉
+      // 挂饰随树体一起收掉
       if (backT < 0.45) {
         const bk = 1 - smooth(0, 0.4, backT);
         for (let i = 0; i < BALL_N; i++) {
@@ -4924,15 +5053,16 @@
       return Math.hypot(cx - c0.x, cy - c0.y) < rr;
     }
 
-    /* ---------- 彩球：点击小惊喜 ---------- */
+    /* ---------- 挂饰：点击小惊喜（按雪花片 / 小铃铛 / 松果分文案） ---------- */
     const BALL_LINES = [
-      '叮咚 · 抓到一颗彩球！',
-      '愿你闪闪发光 ✦',
-      '幸运彩球 +1',
-      '这颗彩球送你一整年的好运',
-      'Merry Christmas！',
-      '彩球里藏着一颗甜甜的糖'
+      // 雪花片
+      ['叮咚 · 接住一片雪花 ✦', '这片雪花只为你落下', '愿你的心事像雪一样干净', '六角雪花里藏了一份好运'],
+      // 小铃铛
+      ['叮铃 · 铃铛响了一声 ♪', '听见了吗，是圣诞的祝福', '这声铃响送你一整年的好运', '铃铛摇一摇，烦恼全跑掉'],
+      // 松果
+      ['摘到一颗小松果 ✦', '松果里藏着一整个冬天的甜', '把森林的小礼物送给你', '小小的松果，满满的心意']
     ];
+    const BALL_LINES_COMMON = ['愿你闪闪发光 ✦', 'Merry Christmas！'];
     const GIFT_LINES = [
       '愿你被世界温柔以待 ✦',
       '平安喜乐，万事胜意',
@@ -4957,7 +5087,7 @@
         const b = ballData[i];
         ballWorldV.set(b.x, b.y, b.z);
         treeGroup.localToWorld(ballWorldV);
-        // 粗略剔除背对相机的彩球
+        // 粗略剔除背对相机的挂饰
         ballRelV.copy(ballWorldV).sub(ballCenterV);
         if (ballRelV.dot(ballCamV) < 0) continue;
         const sp = toScreen(ballWorldV);
@@ -4971,7 +5101,8 @@
       const pos = new THREE.Vector3(b.x, b.y, b.z);
       treeGroup.localToWorld(pos);
       launchFirework(pos, { count: 64, power: 0.75 });
-      showToast(BALL_LINES[Math.floor(Math.random() * BALL_LINES.length)], 2200);
+      const lines = Math.random() < 0.2 ? BALL_LINES_COMMON : (BALL_LINES[b.type] || BALL_LINES_COMMON);
+      showToast(lines[Math.floor(Math.random() * lines.length)], 2200);
       chime([1318.5, 1760, 2093]);
     }
     function hitMiniGift(e) {
@@ -5093,7 +5224,7 @@
             chime([1174.7, 1568]);
             return;
           }
-          // 点中彩球 → 小烟花 + 甜蜜短句
+          // 点中挂饰 → 小烟花 + 甜蜜短句
           const bi = pickBallAt(e.clientX, e.clientY, p.touch ? 28 : 20);
           if (bi >= 0) { popBall(bi); return; }
           // 点树身 → 星光重聚成爱心；再点爱心 → 散回圣诞树
@@ -5416,6 +5547,56 @@
         tagModal.classList.add('reading');
       }, 850));
     }
+    /* ---------- 玩法帮助与首次操作引导 ---------- */
+    const helpBtn = document.getElementById('helpBtn');
+    const helpPop = document.getElementById('helpPop');
+    const guideTip = document.getElementById('guideTip');
+    const GUIDE_KEY = 'xmas-guide-seen';
+    let guideTimer = 0;
+    function hideGuide() {
+      guideTip.classList.remove('show');
+      clearTimeout(guideTimer);
+      guideTimer = 0;
+    }
+    function markGuideSeen() {
+      try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) {}
+    }
+    function showHelp(on) {
+      helpPop.classList.toggle('show', on);
+      helpBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { hideGuide(); markGuideSeen(); }
+      if (state === 'tree') showTreeUi();
+    }
+    function maybeShowGuide() {
+      if (state !== 'tree' || tagModal.classList.contains('open')) return;
+      if (helpPop.classList.contains('show') || guideTip.classList.contains('show')) return;
+      let seen = false;
+      try { seen = localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) {}
+      if (seen) return;
+      hideGuide();
+      guideTimer = setTimeout(() => {
+        guideTimer = 0;
+        if (state !== 'tree' || tagModal.classList.contains('open')) return;
+        guideTip.classList.add('show');
+        markGuideSeen();
+        guideTimer = setTimeout(hideGuide, 7500);
+      }, 450);
+    }
+    helpBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showHelp(!helpPop.classList.contains('show'));
+    });
+    document.getElementById('guideMoreBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showHelp(true);
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (helpPop.classList.contains('show') &&
+          !(e.target.closest && (e.target.closest('#helpPop') || e.target.closest('#helpBtn')))) {
+        showHelp(false);
+      }
+    });
+
     function closeLetter() {
       clearMailTimers();
       imgModal.classList.remove('open');
@@ -5423,6 +5604,7 @@
       setTimeout(() => {
         if (!tagModal.classList.contains('open')) tagModal.classList.remove('opened');
       }, 430);
+      maybeShowGuide();
     }
     document.getElementById('letterBtn').addEventListener('click', openLetter);
     document.getElementById('mailEnv').addEventListener('click', openEnvelope);
@@ -5462,7 +5644,7 @@
       });
     }
     window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { imgModal.classList.remove('open'); closeLetter(); closeViewMenu(); return; }
+      if (e.key === 'Escape') { imgModal.classList.remove('open'); closeLetter(); closeViewMenu(); showHelp(false); return; }
       if (state === 'tree' && !tagModal.classList.contains('open')) {
         if (e.key === '7') { setHeart(!heartOn); return; }
         const idx = '123'.indexOf(e.key);
@@ -5691,7 +5873,7 @@
       miniGiftGroup.visible = treeObjFade > 0.01;
       for (let i = 0; i < miniGiftMats.length; i++) miniGiftMats[i].opacity = treeObjFade;
 
-      // 彩球在爱心模式下随树身一起淡出
+      // 挂饰在爱心模式下随树身一起淡出
       const ballMul = 1 - morphVal;
       if (Math.abs(ballMul - ballFadeMul) > 0.003) {
         ballFadeMul = ballMul;
