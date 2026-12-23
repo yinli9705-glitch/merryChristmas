@@ -508,7 +508,7 @@
     letter-spacing: 0.2em; color: #8a744c;
   }
   .letter-salute {
-    margin-top: 4px;
+    margin-top: 14px;
     font-family: 'Noto Serif SC', serif; font-weight: 500;
     font-size: 15px; letter-spacing: 0.08em; color: #173b31;
   }
@@ -519,7 +519,7 @@
     vertical-align: -2px;
   }
   .letter-sign {
-    margin-top: 26px;
+    margin-top: 34px;
     padding-right: 78px;
     display: flex; align-items: center; justify-content: flex-end; gap: 12px;
   }
@@ -588,10 +588,8 @@
     text-align: left;
   }
   .tag-body p { margin: 0; }
-  .letter-sheet .tag-body { margin-top: 14px; padding: 0 2px; font-size: 15.5px; line-height: 2.1; }
-  .letter-sheet .tag-body p:not(.lead) { text-indent: 2em; text-align-last: right; }
-  .letter-sheet .tag-body .lead { font-size: 18px; }
-  .tag-body .lead { font-size: 19px; font-weight: 500; color: #1a4a38; margin-bottom: 6px; letter-spacing: 0.12em; }
+  .letter-sheet .tag-body { margin-top: 26px; padding: 0 2px; font-size: 15.5px; line-height: 2.2; letter-spacing: 0.06em; }
+  .letter-sheet .tag-body p { text-indent: 2em; text-align-last: right; }
   .tag-sign {
     margin-top: 24px; padding-right: 4px; text-align: right;
   }
@@ -835,39 +833,7 @@
   body[data-state="trans"] .view-toast,
   body[data-state="back"] .view-toast { opacity: 0; }
 
-  /* ---------- 操作引导条与玩法面板 ---------- */
-  .guide-tip {
-    position: absolute; z-index: 22;
-    left: 50%; bottom: calc(126px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 8px);
-    max-width: calc(100vw - 28px);
-    display: flex; align-items: center; gap: 10px;
-    padding: 8px 10px 8px 16px; border-radius: 999px;
-    background: rgba(5, 18, 15, 0.86);
-    border: 1px solid rgba(184, 216, 230, 0.42);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
-    color: var(--accent-100);
-    font-family: 'Noto Serif SC', serif; font-size: 12px; letter-spacing: 0.08em;
-    line-height: 1.5; text-align: center;
-    opacity: 0; pointer-events: none;
-    transition: opacity .45s ease, transform .45s ease;
-  }
-  .guide-tip.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
-  .guide-tip .guide-more {
-    flex: none; padding: 3px 10px; border-radius: 999px;
-    border: 1px solid rgba(184, 216, 230, 0.48);
-    background: rgba(184, 216, 230, 0.14);
-    color: var(--accent-300); font-family: inherit; font-size: 11px; letter-spacing: 0.06em;
-    white-space: nowrap; cursor: pointer;
-    transition: background .2s, color .2s;
-  }
-  .guide-tip .guide-more:hover { background: rgba(184, 216, 230, 0.24); color: #fff; }
-  body[data-state="gift"] .guide-tip,
-  body[data-state="trans"] .guide-tip,
-  body[data-state="back"] .guide-tip,
-  body[data-state="tree"].ui-hidden .guide-tip { opacity: 0; pointer-events: none; }
-
+  /* ---------- 玩法面板 ---------- */
   .help-pop {
     position: absolute; z-index: 30;
     top: calc(max(16px, env(safe-area-inset-top)) + 52px);
@@ -907,7 +873,6 @@
     .btn-gold { padding: 11px 34px; }
     .btn-pill { padding: 9px 22px; }
     .view-toast { bottom: calc(102px + env(safe-area-inset-bottom)); }
-    .guide-tip { bottom: calc(100px + env(safe-area-inset-bottom)); }
     .tag-modal { padding: 12px; }
     .letter-wrap { max-height: 92vh; overflow-y: auto; padding: 2px 4px 6px; }
     .letter-sheet { padding: 0 20px 24px; }
@@ -1004,7 +969,6 @@
       bottom: calc(74px + env(safe-area-inset-bottom));
       max-width: 42vw;
     }
-    .guide-tip { left: var(--stage-cx); bottom: calc(74px + env(safe-area-inset-bottom)); }
     .help-pop { top: calc(max(20px, env(safe-area-inset-top)) + 52px); right: max(22px, env(safe-area-inset-right)); left: auto; }
   }
   @media (min-width: 900px) and (min-aspect-ratio: 23/20) and (max-height: 780px) {
@@ -1325,10 +1289,6 @@
   </div>
 
   <div id="viewToast" class="view-toast">视角 · 全景</div>
-  <div id="guideTip" class="guide-tip">
-    <span>拖动旋转 · 点挂饰收祝福 · 点树成心</span>
-    <button id="guideMoreBtn" class="guide-more" type="button">? 全部玩法</button>
-  </div>
 
   <!-- 来信：信封 → 拆开 → 信纸 -->
   <div id="tagModal" class="tag-modal mail-modal" role="dialog" aria-modal="true" aria-label="给小莹的来信">
@@ -1515,7 +1475,6 @@
           <div class="letter-date">二〇二六年 · 冬</div>
           <div class="letter-salute">亲爱的<span data-name="to">小莹</span>：</div>
           <div class="tag-body">
-            <p class="lead">圣诞快乐。</p>
             <p>愿冬夜有星光，归途有暖灯；<br>愿你所盼皆如愿，所行皆坦途。<br>温柔与好运，常伴你左右；<br>圣诞快乐，我的女孩。</p>
           </div>
           <div class="letter-sign">
@@ -1756,29 +1715,70 @@
 
   /* ---------- 轻铃音效（Web Audio 合成，不额外加载文件） ---------- */
   let actx = null;
-  function chime(notes, when = 0) {
+  function chime(notes, when = 0, opt = {}) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
       actx = actx || new AC();
       if (actx.state === 'suspended') actx.resume();
       const t0 = actx.currentTime + when;
+      const wave = opt.wave || 'sine';
+      const harmonics = opt.harmonics || [[1, 1], [2.76, 0.22], [5.4, 0.08]];
+      const decay = opt.decay || 1.5;
+      const gain = opt.gain || 0.18;
+      const spacing = opt.spacing || 0.085;
       notes.forEach((f, i) => {
-        const t = t0 + i * 0.085;
+        const t = t0 + i * spacing;
         const out = actx.createGain();
         out.gain.setValueAtTime(0.0001, t);
-        out.gain.exponentialRampToValueAtTime(0.18, t + 0.012);
-        out.gain.exponentialRampToValueAtTime(0.0001, t + 1.5);
+        out.gain.exponentialRampToValueAtTime(gain, t + 0.012);
+        out.gain.exponentialRampToValueAtTime(0.0001, t + decay);
         out.connect(actx.destination);
-        [[1, 1], [2.76, 0.22], [5.4, 0.08]].forEach(([mul, amp]) => {
+        harmonics.forEach(([mul, amp]) => {
           const o = actx.createOscillator();
           const g = actx.createGain();
-          o.type = 'sine';
+          o.type = wave;
           o.frequency.value = f * mul;
           g.gain.value = amp;
           o.connect(g).connect(out);
-          o.start(t); o.stop(t + 1.6);
+          o.start(t); o.stop(t + decay + 0.1);
         });
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- 拆礼物音效：纸张窸窣 + 上行小音阶，按礼盒编号换调 ---------- */
+  function unwrapSound(variant = 0) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = actx || new AC();
+      if (actx.state === 'suspended') actx.resume();
+      const t = actx.currentTime;
+      // 极短的带通白噪声，模拟丝带/包装纸被弹开
+      const len = Math.floor(actx.sampleRate * 0.16);
+      const buf = actx.createBuffer(1, len, actx.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = actx.createBufferSource();
+      src.buffer = buf;
+      const bp = actx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = 0.8;
+      const ng = actx.createGain();
+      ng.gain.setValueAtTime(0.0001, t);
+      ng.gain.exponentialRampToValueAtTime(0.07, t + 0.015);
+      ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      src.connect(bp).connect(ng).connect(actx.destination);
+      src.start(t); src.stop(t + 0.17);
+      // 上行三音（音乐盒质感），三套调式随礼盒编号轮换
+      const scales = [
+        [784, 1046.5, 1318.5],
+        [880, 1174.7, 1568],
+        [698.46, 932.33, 1174.7]
+      ];
+      chime(scales[variant % scales.length], 0.07, {
+        wave: 'triangle', harmonics: [[1, 1], [2.02, 0.16], [3.01, 0.06]],
+        decay: 0.75, gain: 0.13, spacing: 0.07
       });
     } catch (e) {}
   }
@@ -2051,8 +2051,8 @@
       const ctx = c.getContext('2d');
       const hg = ctx.createLinearGradient(0, 0, w, 0);
       hg.addColorStop(0.00, 'rgba(255,255,255,0)');
-      hg.addColorStop(0.45, 'rgba(255,246,224,0.35)');
-      hg.addColorStop(0.86, 'rgba(255,252,240,0.95)');
+      hg.addColorStop(0.45, 'rgba(216,238,255,0.35)');
+      hg.addColorStop(0.86, 'rgba(244,251,255,0.95)');
       hg.addColorStop(1.00, 'rgba(255,255,255,0)');
       ctx.fillStyle = hg;
       ctx.fillRect(0, h * 0.36, w, h * 0.28);
@@ -2758,7 +2758,9 @@
     const S_ORN_A = 5, S_ORN_B = 6, S_HALO_A = 7, S_HALO_B = 8, S_SPIRE = 9;
 
     const N_FILL = Math.round(N * 0.50);
-    const BALL_N = isSmallScreen ? 28 : 36;   // 挂饰减量：雪花片 / 铃铛 / 松果
+    const BALL_N = isSmallScreen ? 28 : 36;   // 挂饰：铃铛 40% / 雪花片 35% / 冬青红果 25%
+    const ORN_TYPE_PATTERN = [1,1,1,1,1,1,1,1, 0,0,0,0,0,0,0, 2,2,2,2,2];
+    const BELL_TONE_PATTERN = [0,0,0,0,0,0, 1,1,1,1,1,1, 2,2,2,2,2, 3,3,3]; // 60% 圣诞金 / 25% 香槟 / 15% 冰银
     const tmpOut = [0, 0, 0];
 
     // 3D 挂饰挂点：外层枝段下沿，三档大小，吊线长短不一
@@ -2779,9 +2781,9 @@
         const hf = clamp01((ay - TREE_BOTTOM) / TREE_H);
         ballData.push({
           x: ax, y: ay - stringLen - r, z: az, ay, r,
-          type: n % 3,                        // 0 雪花片 / 1 小铃铛 / 2 松果
+          type: ORN_TYPE_PATTERN[n % ORN_TYPE_PATTERN.length], // 0 雪花片 / 1 小铃铛 / 2 冬青红果
           rot: (Math.random() - 0.5) * 0.6,
-          colorIdx: Math.floor(Math.random() * 5),
+          colorIdx: BELL_TONE_PATTERN[Math.floor(Math.random() * BELL_TONE_PATTERN.length)],
           delay: 0.34 + ((1 - hf) * 0.30 + 0.30 + Math.random() * 0.08) * 3.3
         });
       }
@@ -3136,7 +3138,8 @@
         ornB:    ['#f0d0a8', '#c49464'],
         glint:   ['#f4fbff', '#b8e2f0'],
         garland: ['#eef8ff', '#9fd7e8'],
-        balls:    ['#ffffff', '#cfeaff', '#e8cfa8', '#9fdcff', '#eef4f2'],
+        garlandBulbs: ['#eef8ff', '#9fd7e8', '#8fe3b0', '#eed9bc'],
+        balls:    ['#e8b84b', '#f3d178', '#e8cfa8', '#dceeff'],
         fw:      ['#b8e8ff', '#8fe3b0', '#f4f8fa'],
         heart:   ['#6fc9ff', '#dff2ff', '#f0d4b0', '#ffffff'],
         env: { fog: '#08191b', ground: '#f4faff', pine: '#103a30', pineSnow: '#8fa9bd', mound: '#8aa6ba', hemi: '#d6f0f0', sun: '#e6f4ff', lamp: '#d8efff' }
@@ -3150,7 +3153,8 @@
         ornB:    ['#f0d0a8', '#c49464'],
         glint:   ['#ffffff', '#cce8ff'],
         garland: ['#f2f9ff', '#b9d6e8'],
-        balls:    ['#ffffff', '#d9e8f5', '#e8cfa8', '#9fdcff', '#eef4f2'],
+        garlandBulbs: ['#ffffff', '#cfe6f5', '#b9d6e8', '#eed9bc'],
+        balls:    ['#e8b84b', '#f3d178', '#e8cfa8', '#cfe6f5'],
         fw:      ['#cce8ff', '#9fdcff', '#ffffff'],
         heart:   ['#8fd0ff', '#e6f4ff', '#f0d8b8', '#ffffff'],
         env: { fog: '#0c1824', ground: '#f0f7ff', pine: '#1c3d4d', pineSnow: '#9db6c9', mound: '#96afc2', hemi: '#dcecf8', sun: '#e8f3ff', lamp: '#d8efff' }
@@ -3164,7 +3168,8 @@
         ornB:    ['#f0d8b8', '#c9a37a'],
         glint:   ['#f4fbff', '#9fdcff'],
         garland: ['#f0fbff', '#8fd4f0'],
-        balls:    ['#ffffff', '#cfeaff', '#f0d8b8', '#9fdcff', '#eef4f2'],
+        garlandBulbs: ['#e6f6ff', '#9fdcff', '#8fd4f0', '#eed9bc'],
+        balls:    ['#e8b84b', '#f3d178', '#f0d8b8', '#cfeaff'],
         fw:      ['#9fdcff', '#ffffff', '#e8f4ff'],
         heart:   ['#6fcbff', '#e4f6ff', '#a9dcff', '#bfe9ff'],
         env: { fog: '#06161f', ground: '#dff2ff', pine: '#12384a', pineSnow: '#8fb0c4', mound: '#86a6ba', hemi: '#cfe8f5', sun: '#e6f2ff', lamp: '#d8efff' }
@@ -3178,7 +3183,8 @@
         ornB:    ['#f0d8b8', '#c49464'],
         glint:   ['#f4fbff', '#b8e0e8'],
         garland: ['#f4faff', '#a8dcce'],
-        balls:    ['#ff8a76', '#eef4f2', '#f0d8b8', '#9fdcff', '#ffffff'],
+        garlandBulbs: ['#f4faff', '#a8dcce', '#f0a49a', '#eed9bc'],
+        balls:    ['#e8b84b', '#f3d178', '#f0d8b8', '#eef4f2'],
         fw:      ['#ff8a76', '#eef4f2', '#8ee0ac'],
         heart:   ['#ff5a4e', '#ffe0d8', '#f0d8b8', '#ffffff'],
         env: { fog: '#141016', ground: '#f7f2f4', pine: '#1a3a2c', pineSnow: '#a8b4c4', mound: '#a2aebc', hemi: '#e4e8f2', sun: '#eef2ff', lamp: '#e2efff' }
@@ -3200,6 +3206,7 @@
         ornB: t.ornB.map(h => new THREE.Color(h)),
         glint: t.glint.map(h => new THREE.Color(h)),
         garland: t.garland.map(h => new THREE.Color(h)),
+        garlandBulbs: t.garlandBulbs.map(h => new THREE.Color(h)),
         balls: t.balls.map(h => new THREE.Color(h)),
         fw: t.fw.map(h => new THREE.Color(h)),
         heart: t.heart.map(h => new THREE.Color(h)),
@@ -3260,9 +3267,9 @@
       geo.attributes.aHeartColor.needsUpdate = true;
     }
 
-    // 礼盒固定为圣诞红金，不随树场景主题变色
-    const CONE_COLOR = new THREE.Color('#8a5a32');   // 松果固定暖棕
-    const FLAKE_COLOR = new THREE.Color('#eaf4ff');  // 雪花片固定冰白
+    // 3D 挂饰固定色：冬青红果用顶点色、雪花片用冰白，均不随树场景主题变色
+    const HOLLY_COLOR = new THREE.Color('#ffffff');
+    const FLAKE_COLOR = new THREE.Color('#dcecf8');  // 雪花片固定冰白（略降亮度，不压过金铃铛）
 
     function applyTheme(key) {
       if (!THEMES[key]) return;
@@ -3272,21 +3279,22 @@
       applyCloudColors(fillGeo, fillCloud, tc);
       applyHeartColors(addGeo, addCloud, tc);
       applyHeartColors(fillGeo, fillCloud, tc);
-      for (let j = 0; j < GARLAND_N; j++) {
-        tmpColor.copy(tc.garland[0]).lerp(tc.garland[1], gShade[j]);
-        if (gBulb[j]) tmpColor.lerp(white, 0.35);
+      for (let j = 0; j < GARLAND_TOTAL; j++) {
+        const src = j < GARLAND_N ? j : gHaloSrc[j - GARLAND_N];
+        if (gBulb[src]) tmpColor.copy(tc.garlandBulbs[gBulbTone[src]]).lerp(white, 0.22);
+        else tmpColor.copy(tc.garland[0]).lerp(tc.garland[1], gShade[src]);
         gCol[j * 3] = tmpColor.r; gCol[j * 3 + 1] = tmpColor.g; gCol[j * 3 + 2] = tmpColor.b;
       }
       garlandGeo.attributes.aColor.needsUpdate = true;
-      // 3D 挂饰：雪花片固定冰白、松果固定暖棕，铃铛随主题配色
+      // 3D 挂饰：雪花片固定冰白、冬青红果固定红绿，铃铛随主题配色
       for (let i = 0; i < BALL_N; i++) {
         flakeMesh.setColorAt(i, FLAKE_COLOR);
         bellMesh.setColorAt(i, tc.balls[ballData[i].colorIdx]);
-        coneMesh.setColorAt(i, CONE_COLOR);
+        hollyMesh.setColorAt(i, HOLLY_COLOR);
       }
       flakeMesh.instanceColor.needsUpdate = true;
       bellMesh.instanceColor.needsUpdate = true;
-      coneMesh.instanceColor.needsUpdate = true;
+      hollyMesh.instanceColor.needsUpdate = true;
       fwColors = tc.fw;
       // 环境联动：夜空（CSS 变量）+ 雾 / 雪地 / 松林 / 灯光
       document.documentElement.dataset.theme = key;
@@ -3318,7 +3326,7 @@
     treePoints.renderOrder = 2;
     treeGroup.add(treePoints);
 
-    /* ---------- 3D 挂饰：雪花片 / 小铃铛 / 松果 + 金色挂扣 + 吊线（InstancedMesh） ---------- */
+    /* ---------- 3D 挂饰：雪花片 / 小铃铛 / 冬青红果 + 金色挂扣 + 吊线（InstancedMesh） ---------- */
     const ballDummy = new THREE.Object3D();
 
     // 六角雪花薄片：扁平、低反光，正面朝向相机
@@ -3337,28 +3345,91 @@
       return g;
     }
     // 小铃铛：旋转体轮廓，开口朝下
+    // 经典圣诞铃：圆润钟肩 + 外扩裙摆 + 加厚底缘 + 中空内收，轮廓不再像海螺
     function makeBellGeometry() {
       const pts = [
-        [0.10, 0.95], [0.20, 0.90], [0.30, 0.72], [0.42, 0.45],
-        [0.50, 0.12], [0.53, -0.10], [0.50, -0.22], [0.42, -0.24], [0.39, -0.12]
+        [0.06, 0.96], [0.14, 0.93], [0.22, 0.84], [0.28, 0.68],
+        [0.34, 0.44], [0.44, 0.14], [0.52, -0.14], [0.57, -0.30],
+        [0.57, -0.38], [0.49, -0.40], [0.44, -0.30], [0.40, -0.20]
       ].map(p => new THREE.Vector2(p[0], p[1]));
-      const g = new THREE.LatheGeometry(pts, 14);
+      const g = new THREE.LatheGeometry(pts, 18);
       g.center();
       return g;
     }
-    // 松果：上窄下宽、带鳞片起伏的旋转体
-    function makePineconeGeometry() {
-      const pts = [];
-      const steps = 18;
-      for (let i = 0; i <= steps; i++) {
-        const t = i / steps;
-        const y = 0.92 - t * 1.84;
-        const rad = (0.16 + 0.44 * Math.pow(t, 0.8)) * (0.78 + 0.22 * Math.abs(Math.sin(t * Math.PI * 5)));
-        pts.push(new THREE.Vector2(rad, y));
+    // 冬青红果簇：2 片锯齿冬青叶 + 3 颗红果（带高光）+ 小枝梗，顶点色合并成单个几何体
+    function makeHollyGeometry() {
+      const pieces = [];
+      const dummy = new THREE.Object3D();
+      const add = (geo, hex) => {
+        const g = geo.toNonIndexed();
+        g.applyMatrix4(dummy.matrix);
+        pieces.push({ g, c: new THREE.Color(hex) });
+        geo.dispose();
+      };
+      const place = (x, y, z, rz, sc = 1) => {
+        dummy.position.set(x, y, z);
+        dummy.rotation.set(0, 0, rz);
+        dummy.scale.setScalar(sc);
+        dummy.updateMatrix();
+      };
+      // 锯齿冬青叶轮廓（沿 +Y 生长，左右各 4 个尖齿）
+      const leaf = new THREE.Shape();
+      leaf.moveTo(0, 0);
+      leaf.lineTo(-0.10, 0.14); leaf.lineTo(-0.27, 0.20); leaf.lineTo(-0.13, 0.31);
+      leaf.lineTo(-0.30, 0.45); leaf.lineTo(-0.14, 0.53);
+      leaf.lineTo(-0.27, 0.70); leaf.lineTo(-0.10, 0.75); leaf.lineTo(0, 0.99);
+      leaf.lineTo(0.10, 0.75); leaf.lineTo(0.27, 0.70); leaf.lineTo(0.14, 0.53);
+      leaf.lineTo(0.30, 0.45); leaf.lineTo(0.13, 0.31);
+      leaf.lineTo(0.27, 0.20); leaf.lineTo(0.10, 0.14);
+      leaf.closePath();
+      function leafGeo() {
+        const g = new THREE.ExtrudeGeometry(leaf, { depth: 0.045, bevelEnabled: false, curveSegments: 1 });
+        g.center();
+        return g;
       }
-      const g = new THREE.LatheGeometry(pts, 12);
-      g.center();
-      return g;
+      place(-0.25, 0.16, -0.08, 0.60, 0.98);
+      add(leafGeo(), '#2d7d59');
+      place(0.20, 0.20, -0.12, -0.70, 0.90);
+      add(leafGeo(), '#37906a');
+      // 小枝梗
+      place(0, 0.76, -0.04, 0, 1);
+      add(new THREE.CylinderGeometry(0.035, 0.045, 0.34, 7), '#3b5a3a');
+      // 红果 + 高光点
+      const berries = [
+        [-0.22, -0.24, 0.24, 0.32, '#c0392b'],
+        [ 0.22, -0.18, 0.20, 0.29, '#a93226'],
+        [ 0.02, -0.44, 0.28, 0.27, '#d0483a']
+      ];
+      for (const [x, y, z, r, hex] of berries) {
+        place(x, y, z, 0, 1);
+        add(new THREE.SphereGeometry(r, 12, 10), hex);
+        place(x - r * 0.34, y + r * 0.38, z + r * 0.78, 0, 1);
+        add(new THREE.SphereGeometry(r * 0.26, 8, 6), '#f4a89a');
+      }
+      let total = 0;
+      for (const p of pieces) total += p.g.attributes.position.count;
+      const pos = new Float32Array(total * 3);
+      const nor = new Float32Array(total * 3);
+      const col = new Float32Array(total * 3);
+      let off = 0;
+      for (const p of pieces) {
+        const c = p.g.attributes.position.count;
+        pos.set(p.g.attributes.position.array, off);
+        nor.set(p.g.attributes.normal.array, off);
+        for (let i = 0; i < c; i++) {
+          col[off + i * 3] = p.c.r;
+          col[off + i * 3 + 1] = p.c.g;
+          col[off + i * 3 + 2] = p.c.b;
+        }
+        off += c * 3;
+        p.g.dispose();
+      }
+      const out = new THREE.BufferGeometry();
+      out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+      out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      out.computeBoundingSphere();
+      return out;
     }
 
     const flakeMesh = new THREE.InstancedMesh(
@@ -3368,12 +3439,17 @@
     );
     const bellMesh = new THREE.InstancedMesh(
       makeBellGeometry(),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.40, metalness: 0.35, fog: false }),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.26, metalness: 0.72, envMapIntensity: 1.2, fog: false }),
       BALL_N
     );
-    const coneMesh = new THREE.InstancedMesh(
-      makePineconeGeometry(),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0, fog: false }),
+    const clapperMesh = new THREE.InstancedMesh(
+      new THREE.SphereGeometry(0.13, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0x9c6f2e, roughness: 0.45, metalness: 0.6, fog: false }),
+      BALL_N
+    );
+    const hollyMesh = new THREE.InstancedMesh(
+      makeHollyGeometry(),
+      new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.52, metalness: 0.05, side: THREE.DoubleSide, fog: false }),
       BALL_N
     );
     const capMesh = new THREE.InstancedMesh(
@@ -3386,7 +3462,7 @@
       new THREE.MeshBasicMaterial({ color: 0xc9a45e, fog: false }),
       BALL_N
     );
-    [flakeMesh, bellMesh, coneMesh, capMesh, strMesh].forEach(m => {
+    [flakeMesh, bellMesh, hollyMesh, clapperMesh, capMesh, strMesh].forEach(m => {
       m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       m.frustumCulled = false;
       m.visible = false;
@@ -3400,7 +3476,8 @@
       if (k <= 0.001) {
         flakeMesh.setMatrixAt(i, ZERO_M);
         bellMesh.setMatrixAt(i, ZERO_M);
-        coneMesh.setMatrixAt(i, ZERO_M);
+        hollyMesh.setMatrixAt(i, ZERO_M);
+        clapperMesh.setMatrixAt(i, ZERO_M);
         capMesh.setMatrixAt(i, ZERO_M);
         strMesh.setMatrixAt(i, ZERO_M);
         return;
@@ -3422,29 +3499,41 @@
       ballDummy.updateMatrix();
       strMesh.setMatrixAt(i, ballDummy.matrix);
 
-      // 主体：按类型写入对应网格，其余实例缩到 0
+      // 主体：按类型写入对应网格，其余实例缩到 0；三型尺寸拉开辨识度
       ballDummy.position.set(b.x, b.y, b.z);
-      ballDummy.scale.setScalar(b.r * k);
       if (b.type === 0) {
         ballDummy.rotation.set(0, 0, b.rot);
+        ballDummy.scale.setScalar(b.r * k * 0.84);
         ballDummy.updateMatrix();
         flakeMesh.setMatrixAt(i, ballDummy.matrix);
       } else flakeMesh.setMatrixAt(i, ZERO_M);
       if (b.type === 1) {
         ballDummy.rotation.set(0, 0, 0);
+        ballDummy.scale.setScalar(b.r * k * 1.05);
         ballDummy.updateMatrix();
         bellMesh.setMatrixAt(i, ballDummy.matrix);
-      } else bellMesh.setMatrixAt(i, ZERO_M);
+        // 铃舌：露在裙摆下沿，强化「铃铛」而非海螺的轮廓
+        ballDummy.position.set(b.x, b.y - b.r * k * 0.50, b.z);
+        ballDummy.scale.setScalar(b.r * k * 0.95);
+        ballDummy.updateMatrix();
+        clapperMesh.setMatrixAt(i, ballDummy.matrix);
+      } else {
+        bellMesh.setMatrixAt(i, ZERO_M);
+        clapperMesh.setMatrixAt(i, ZERO_M);
+      }
       if (b.type === 2) {
         ballDummy.rotation.set(0, b.rot, 0);
+        ballDummy.position.set(b.x, b.y, b.z);
+        ballDummy.scale.setScalar(b.r * k * 1.35);
         ballDummy.updateMatrix();
-        coneMesh.setMatrixAt(i, ballDummy.matrix);
-      } else coneMesh.setMatrixAt(i, ZERO_M);
+        hollyMesh.setMatrixAt(i, ballDummy.matrix);
+      } else hollyMesh.setMatrixAt(i, ZERO_M);
     }
     function flushBallMeshes() {
       flakeMesh.instanceMatrix.needsUpdate = true;
       bellMesh.instanceMatrix.needsUpdate = true;
-      coneMesh.instanceMatrix.needsUpdate = true;
+      hollyMesh.instanceMatrix.needsUpdate = true;
+      clapperMesh.instanceMatrix.needsUpdate = true;
       capMesh.instanceMatrix.needsUpdate = true;
       strMesh.instanceMatrix.needsUpdate = true;
     }
@@ -3456,7 +3545,7 @@
       flushBallMeshes();
     }
     function ballMeshesVisible(on) {
-      flakeMesh.visible = bellMesh.visible = coneMesh.visible = capMesh.visible = strMesh.visible = on;
+      flakeMesh.visible = bellMesh.visible = hollyMesh.visible = clapperMesh.visible = capMesh.visible = strMesh.visible = on;
     }
     // 初始化：先把所有挂饰实例缩到 0，避免转场显示时默认矩阵堆在礼盒原点
     setBallsAll(0);
@@ -4262,15 +4351,23 @@
     treeGroup.add(miniGiftGroup);
 
     /* =========================================================
-       5. 螺旋灯串（光波自上而下流动）
+       5. 螺旋彩灯串：细线流光 + 四色灯泡 + 灯泡柔光晕（同一个 Points，无额外 draw call）
        ========================================================= */
     const GARLAND_N = 1400;
-    const gPos = new Float32Array(GARLAND_N * 3);
-    const gCol = new Float32Array(GARLAND_N * 3);
-    const gSize = new Float32Array(GARLAND_N);
-    const gPhase = new Float32Array(GARLAND_N);
-    const gShade = new Float32Array(GARLAND_N);
-    const gBulb = new Uint8Array(GARLAND_N);
+    const GARLAND_BULB_STEP = 12;
+    const gHaloSrc = [];
+    let gHaloCount = 0;
+    for (let j = 0; j < GARLAND_N; j++) if (j % GARLAND_BULB_STEP === 5) gHaloCount++;
+    const GARLAND_TOTAL = GARLAND_N + gHaloCount;
+    const gPos = new Float32Array(GARLAND_TOTAL * 3);
+    const gCol = new Float32Array(GARLAND_TOTAL * 3);
+    const gSize = new Float32Array(GARLAND_TOTAL);
+    const gPhase = new Float32Array(GARLAND_TOTAL);
+    const gShade = new Float32Array(GARLAND_TOTAL);
+    const gBulb = new Uint8Array(GARLAND_TOTAL);
+    const gBulbTone = new Uint8Array(GARLAND_TOTAL);
+    const gKind = new Float32Array(GARLAND_TOTAL);  // 0 线点 / 1 灯泡 / 2 光晕
+    let garlandSpark = 0;
 
     for (let j = 0; j < GARLAND_N; j++) {
       const j3 = j * 3;
@@ -4282,11 +4379,25 @@
       gPos[j3 + 1] = TREE_BOTTOM + u * TREE_H;
       gPos[j3 + 2] = Math.sin(ang) * rr;
 
-      const isBulb = (j % 24 === 11);
+      const isBulb = (j % GARLAND_BULB_STEP === 5);
       gBulb[j] = isBulb ? 1 : 0;
-      gShade[j] = Math.random() * (isBulb ? 0.35 : 0.85);
-      gSize[j] = isBulb ? (4.6 + Math.random() * 2.0) : (1.4 + Math.random() * 0.9);
+      gBulbTone[j] = isBulb ? (Math.floor(j / GARLAND_BULB_STEP) % 4) : 0;
+      gKind[j] = isBulb ? 1 : 0;
+      gShade[j] = Math.random() * 0.85;
+      gSize[j] = isBulb ? (5.5 + Math.random() * 2.5) : (0.9 + Math.random() * 0.7);
       gPhase[j] = s * 26 + (Math.random() - 0.5) * 0.6;
+      if (isBulb) gHaloSrc.push(j);
+    }
+    // 光晕点：与灯泡同位置，尺寸 3–4 倍、透明度由 shader 压低
+    for (let h = 0; h < gHaloCount; h++) {
+      const src = gHaloSrc[h], k = GARLAND_N + h, k3 = k * 3, s3 = src * 3;
+      gPos[k3] = gPos[s3]; gPos[k3 + 1] = gPos[s3 + 1]; gPos[k3 + 2] = gPos[s3 + 2];
+      gSize[k] = gSize[src] * (3.2 + Math.random() * 0.8);
+      gPhase[k] = gPhase[src];
+      gShade[k] = gShade[src];
+      gBulb[k] = 1;
+      gBulbTone[k] = gBulbTone[src];
+      gKind[k] = 2;
     }
 
     const garlandGeo = new THREE.BufferGeometry();
@@ -4294,6 +4405,7 @@
     garlandGeo.setAttribute('aColor',   new THREE.BufferAttribute(gCol, 3));
     garlandGeo.setAttribute('aSize',    new THREE.BufferAttribute(gSize, 1));
     garlandGeo.setAttribute('aPhase',   new THREE.BufferAttribute(gPhase, 1));
+    garlandGeo.setAttribute('aKind',   new THREE.BufferAttribute(gKind, 1));
 
     const garlandMat = new THREE.ShaderMaterial({
       uniforms: {
@@ -4301,28 +4413,39 @@
         uPixelRatio: { value: PR },
         uFocus:      { value: treeDist() },
         uTime:       { value: 0 },
-        uOpacity:    { value: 0 }
+        uOpacity:    { value: 0 },
+        uSpark:      { value: 0 }
       },
       vertexShader: `
         attribute float aSize;
         attribute vec3  aColor;
         attribute float aPhase;
+        attribute float aKind;
 
         uniform float uPixelRatio;
         uniform float uFocus;
         uniform float uTime;
         uniform float uOpacity;
+        uniform float uSpark;
 
         varying vec3  vColor;
         varying float vAlpha;
 
         void main() {
           vColor = aColor;
-          float wave = 0.5 + 0.5 * sin(uTime * 2.6 - aPhase);
-          vAlpha = uOpacity * (0.28 + 0.72 * pow(wave, 1.8));
+          float isBulb = step(0.5, aKind);
+          float isHalo = step(1.5, aKind);
+          float wave   = 0.5 + 0.5 * sin(uTime * 2.6 - aPhase);
+          float breath = 0.5 + 0.5 * sin(uTime * 1.3 - aPhase * 0.35);
+          // 线点走快流光，灯泡走慢呼吸，两层节奏
+          float pulse = mix(wave, breath, isBulb * 0.65);
+          float base  = mix(0.16, 0.58, isBulb);
+          vAlpha = uOpacity * (base + (1.0 - base) * pow(pulse, 1.6))
+                 * (1.0 + uSpark * 0.9) * mix(1.0, 0.20, isHalo);
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
           float dist = max(-mv.z, 1.0);
-          gl_PointSize = aSize * uPixelRatio * (uFocus / dist) * (0.85 + 0.35 * wave);
+          gl_PointSize = aSize * uPixelRatio * (uFocus / dist)
+                       * (0.85 + 0.35 * pulse) * (1.0 + uSpark * 0.22);
           gl_Position = projectionMatrix * mv;
         }
       `,
@@ -4479,7 +4602,7 @@
 
     function spawnShootingStar() {
       const mat = new THREE.SpriteMaterial({
-        map: streakTex, color: 0xfff3d8, transparent: true, opacity: 0,
+        map: streakTex, color: 0xdceeff, transparent: true, opacity: 0,
         blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false
       });
       const sp = new THREE.Sprite(mat);
@@ -4803,7 +4926,6 @@
         if (document.body.classList.contains('dragging') ||
             tagModal.classList.contains('open') ||
             helpPop.classList.contains('show') ||
-            guideTip.classList.contains('show') ||
             (viewWrap && viewWrap.classList.contains('open'))) {
           showTreeUi();
           return;
@@ -5053,16 +5175,22 @@
       return Math.hypot(cx - c0.x, cy - c0.y) < rr;
     }
 
-    /* ---------- 挂饰：点击小惊喜（按雪花片 / 小铃铛 / 松果分文案） ---------- */
+    /* ---------- 挂饰：点击小惊喜（按雪花片 / 小铃铛 / 冬青红果分文案与音效） ---------- */
     const BALL_LINES = [
       // 雪花片
       ['叮咚 · 接住一片雪花 ✦', '这片雪花只为你落下', '愿你的心事像雪一样干净', '六角雪花里藏了一份好运'],
       // 小铃铛
       ['叮铃 · 铃铛响了一声 ♪', '听见了吗，是圣诞的祝福', '这声铃响送你一整年的好运', '铃铛摇一摇，烦恼全跑掉'],
-      // 松果
-      ['摘到一颗小松果 ✦', '松果里藏着一整个冬天的甜', '把森林的小礼物送给你', '小小的松果，满满的心意']
+      // 冬青红果
+      ['摘到一颗冬青红果 ✦', '红果里藏着一整个冬天的甜', '把枝头的小礼物送给你', '一点红，暖了整个雪夜']
     ];
     const BALL_LINES_COMMON = ['愿你闪闪发光 ✦', 'Merry Christmas！'];
+    // 三类挂饰各一套音色：冰晶清脆 / 金属钟声 / 柔和木质拨音（Web Audio 实时合成）
+    const BALL_CHIMES = [
+      { notes: [2093, 2637, 3136], opt: { wave: 'sine', harmonics: [[1, 1], [2, 0.30], [3.9, 0.12]], decay: 0.65, gain: 0.14, spacing: 0.055 } },
+      { notes: [1318.5, 1760, 2093], opt: { wave: 'sine', harmonics: [[1, 1], [2.76, 0.26], [5.4, 0.10]], decay: 1.6, gain: 0.20 } },
+      { notes: [523.25, 659.25, 784], opt: { wave: 'triangle', harmonics: [[1, 1], [2, 0.12]], decay: 0.42, gain: 0.12, spacing: 0.07 } }
+    ];
     const GIFT_LINES = [
       '愿你被世界温柔以待 ✦',
       '平安喜乐，万事胜意',
@@ -5103,7 +5231,9 @@
       launchFirework(pos, { count: 64, power: 0.75 });
       const lines = Math.random() < 0.2 ? BALL_LINES_COMMON : (BALL_LINES[b.type] || BALL_LINES_COMMON);
       showToast(lines[Math.floor(Math.random() * lines.length)], 2200);
-      chime([1318.5, 1760, 2093]);
+      const sound = BALL_CHIMES[b.type] || BALL_CHIMES[0];
+      chime(sound.notes, 0, sound.opt);
+      garlandSpark = 1;
     }
     function hitMiniGift(e) {
       if (heartOn || morphVal > 0.05) return null;
@@ -5221,7 +5351,9 @@
           if (mg) {
             launchFirework(mg.point.clone().add(new THREE.Vector3(0, 0.45, 0)), { count: 46, power: 0.6 });
             showToast(GIFT_LINES[Math.floor(Math.random() * GIFT_LINES.length)], 2200);
-            chime([1174.7, 1568]);
+            const gi = Math.max(0, miniGiftGroup.children.indexOf(mg.object.parent));
+            unwrapSound(gi);
+            garlandSpark = 1;
             return;
           }
           // 点中挂饰 → 小烟花 + 甜蜜短句
@@ -5417,16 +5549,12 @@
 
       // 正文（首行缩进，最后一句右对齐）
       const bodyPs = document.querySelectorAll('#tagModal .tag-body p');
-      const lead = htmlToPlain(bodyPs[0] ? bodyPs[0].innerHTML : '圣诞快乐。');
-      const bodyText = htmlToPlain(bodyPs[1] ? bodyPs[1].innerHTML : '');
+      const bodyText = htmlToPlain(bodyPs[0] ? bodyPs[0].innerHTML : '');
       ctx.textAlign = 'left';
-      ctx.fillStyle = '#173b31';
-      ctx.font = '500 42px "Noto Serif SC", "Songti SC", serif';
-      ctx.fillText(lead, 120, 592);
       ctx.fillStyle = '#23392f';
       ctx.font = '400 32px "Noto Serif SC", "Songti SC", serif';
       const lines = bodyText.split('\n').filter(l => l.trim());
-      let ty = 680;
+      let ty = 590;
       lines.forEach((line, li) => {
         const parts = wrapText(ctx, line, W - 260);
         const isLast = li === lines.length - 1;
@@ -5438,7 +5566,7 @@
           } else {
             ctx.fillText(part, (li === 0 && pi === 0) ? 186 : 130, ty);
           }
-          ty += 72;
+          ty += 82;
         });
       });
 
@@ -5547,48 +5675,17 @@
         tagModal.classList.add('reading');
       }, 850));
     }
-    /* ---------- 玩法帮助与首次操作引导 ---------- */
+    /* ---------- 玩法帮助 ---------- */
     const helpBtn = document.getElementById('helpBtn');
     const helpPop = document.getElementById('helpPop');
-    const guideTip = document.getElementById('guideTip');
-    const GUIDE_KEY = 'xmas-guide-seen';
-    let guideTimer = 0;
-    function hideGuide() {
-      guideTip.classList.remove('show');
-      clearTimeout(guideTimer);
-      guideTimer = 0;
-    }
-    function markGuideSeen() {
-      try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) {}
-    }
     function showHelp(on) {
       helpPop.classList.toggle('show', on);
       helpBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (on) { hideGuide(); markGuideSeen(); }
       if (state === 'tree') showTreeUi();
-    }
-    function maybeShowGuide() {
-      if (state !== 'tree' || tagModal.classList.contains('open')) return;
-      if (helpPop.classList.contains('show') || guideTip.classList.contains('show')) return;
-      let seen = false;
-      try { seen = localStorage.getItem(GUIDE_KEY) === '1'; } catch (e) {}
-      if (seen) return;
-      hideGuide();
-      guideTimer = setTimeout(() => {
-        guideTimer = 0;
-        if (state !== 'tree' || tagModal.classList.contains('open')) return;
-        guideTip.classList.add('show');
-        markGuideSeen();
-        guideTimer = setTimeout(hideGuide, 7500);
-      }, 450);
     }
     helpBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       showHelp(!helpPop.classList.contains('show'));
-    });
-    document.getElementById('guideMoreBtn').addEventListener('click', (e) => {
-      e.stopPropagation();
-      showHelp(true);
     });
     document.addEventListener('pointerdown', (e) => {
       if (helpPop.classList.contains('show') &&
@@ -5604,7 +5701,6 @@
       setTimeout(() => {
         if (!tagModal.classList.contains('open')) tagModal.classList.remove('opened');
       }, 430);
-      maybeShowGuide();
     }
     document.getElementById('letterBtn').addEventListener('click', openLetter);
     document.getElementById('mailEnv').addEventListener('click', openEnvelope);
@@ -5837,6 +5933,9 @@
       garlandMat.uniforms.uTime.value = time;
       const treeObjFade = bodyFadeVal * (1 - morphVal);
       garlandMat.uniforms.uOpacity.value = treeObjFade;
+      garlandSpark *= Math.exp(-dt * 7);           // 点击挂饰 / 礼盒时整串提亮，约 0.3s 衰减
+      if (garlandSpark < 0.002) garlandSpark = 0;
+      garlandMat.uniforms.uSpark.value = garlandSpark;
       starFieldMat.uniforms.uTime.value = time;
       particleMaterial.uniforms.uFocus.value = focusDist;
       snowMaterial.uniforms.uFocus.value = focusDist;
@@ -5873,8 +5972,8 @@
       miniGiftGroup.visible = treeObjFade > 0.01;
       for (let i = 0; i < miniGiftMats.length; i++) miniGiftMats[i].opacity = treeObjFade;
 
-      // 挂饰在爱心模式下随树身一起淡出
-      const ballMul = 1 - morphVal;
+      // 挂饰（含金色吊线与挂扣）在爱心变形前段就快速收尽，避免爱心成形后残留竖线
+      const ballMul = Math.max(0, 1 - morphVal * 3);
       if (Math.abs(ballMul - ballFadeMul) > 0.003) {
         ballFadeMul = ballMul;
         for (let i = 0; i < BALL_N; i++) writeBallMatrix(i, ballK[i] * ballFadeMul);
